@@ -172,11 +172,12 @@ inline form. Both photos share their full-width frame, responsive minimum height
 and padding. The dedicated page omits the message-link prompt.
 Code previews and full project blocks include verified primary dependencies in
 `.project-stack`; keep these separate from each project's problem description.
-The homepage uses `_src/code-sessions.html` for three Python terminal replays.
+The homepage uses `_src/code-sessions.html` for Python terminal replays.
 Their snippets and outputs were checked by executing project code: the thermal
 closure, inverse porosity and JAX gradient; T2T's simulator demo, 63 regression
 tests and published-policy summary; and ChargeWise's optimizer on its synthetic
-four-van fixture. Keep outputs paired with the code that produced them. The
+four-van fixture. The Audit Clue replay reads the reversal from the project's
+`contracts/examples/mock.json` sample. Keep outputs paired with the code that produced them. The
 replays show captured results with compressed timing; Python runs during content
 preparation, not in the visitor's browser. Syntax colors are static HTML spans,
 without a highlighting library. `code-sessions.js` adds keyboard tabs
@@ -185,7 +186,7 @@ timings: commands type at their own `data-type` speed, routine output arrives in
 bursts, and results pause longer. One event-driven timer reveals incoming lines
 and scrolls only the transcript. Manual scrolling stops auto-follow. No animation
 player, polling or frame loop is loaded. Reduced motion leaves everything static;
-without JavaScript all three transcripts remain scrollable. Keep the terminal's
+without JavaScript all transcripts remain scrollable. Keep the terminal's
 stack labels with each project and preserve the documented scope of demo results.
 
 Each post's Listen control streams a pre-generated MP3. Kokoro-82M v1.0 with

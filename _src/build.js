@@ -172,7 +172,7 @@ const PAGES = {
   'index.html': {
     nav: null, home: true, extraScripts: ['cite.js', 'experiences.js', 'bio-popovers.js', 'comment-identity.js', 'contact.js', 'contact-landscape.js', 'code-sessions.js'],
     extraStyles: ['contact-landscape.css', 'code-sessions.css'],
-    footerExtra: null, lastmod: '2026-11-12', priority: '1.0',
+    footerExtra: null, lastmod: '2026-12-01', priority: '1.0',
   },
   'cv.html': {
     nav: 'cv', extraScripts: [],
@@ -191,7 +191,7 @@ const PAGES = {
   },
   'code.html': {
     nav: 'software', extraScripts: ['earth-coastlines.js', 'earth-orbit.js', 'solar-page-light.js', 'word-room.js'], footerExtra: null,
-    lastmod: '2026-11-14', priority: '0.9',
+    lastmod: '2026-12-01', priority: '0.9',
   },
   'experience.html': {
     nav: 'experience', extraScripts: ['experiences.js', 'career.js', 'metrics.js'], footerExtra: null,

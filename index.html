@@ -133,7 +133,7 @@
   <link rel="stylesheet" href="styles.css?v=5ec78520">
   <link rel="stylesheet" href="experiences.css?v=488ecf3d">
   <link rel="stylesheet" href="contact-landscape.css?v=bd01df01">
-  <link rel="stylesheet" href="code-sessions.css?v=ee200b72">
+  <link rel="stylesheet" href="code-sessions.css?v=6168a798">
   <script defer fetchpriority="high" src="experiences.js?v=9375e192"></script>
   <script>
     (function () {
@@ -328,6 +328,7 @@
     <button draggable="false" type="button" role="tab" id="session-tab-thermal" aria-controls="session-thermal" aria-selected="true"><span aria-hidden="true">01</span>Electrode models</button>
     <button draggable="false" type="button" role="tab" id="session-tab-t2t" aria-controls="session-t2t" aria-selected="false" tabindex="-1"><span aria-hidden="true">02</span>Robot instructions</button>
     <button draggable="false" type="button" role="tab" id="session-tab-chargewise" aria-controls="session-chargewise" aria-selected="false" tabindex="-1"><span aria-hidden="true">03</span>Fleet charging</button>
+    <button draggable="false" type="button" role="tab" id="session-tab-audit" aria-controls="session-audit" aria-selected="false" tabindex="-1"><span aria-hidden="true">04</span>Audit Clue</button>
   </div>
   <article class="code-session" id="session-thermal" aria-label="Electrode thermal model session">
     <div class="session-terminal" aria-label="Thermal-model Python example and captured output">
@@ -450,6 +451,32 @@
       <div class="session-result"><svg viewBox="0 0 200 42" width="160" height="34" aria-hidden="true" fill="none" stroke="currentColor"><path d="M4 36h192" opacity=".15"/><path d="M8 36V23h37V10h42v13h43V10h60v26" stroke-width="1.7"/><path d="M8 5h182" stroke-dasharray="3 4" opacity=".45"/></svg><span>Departure targets, within the grid limit</span></div>
     </div>
     <footer class="session-footer"><div><h3>ChargeWise</h3><p>Fit a fleet's charging needs to the available power.</p><span class="project-stack">Python · OR-Tools · FastAPI · React</span></div><a draggable="false" href="chargewise/index.html?nav=6a198bf7">Try the live demo <span aria-hidden="true">↗</span></a></footer>
+  </article>
+  <article class="code-session" id="session-audit" aria-label="Audit Clue sample investigation">
+    <div class="session-terminal" aria-label="Python inspection of the repository’s fictional sample case">
+      <div class="session-scroll" tabindex="0" aria-label="Audit Clue sample investigation transcript"><div class="session-transcript">
+        <p class="session-directory">julius@lab <span>~/audit-clue</span></p>
+        <div class="session-command" data-session-step data-delay="0" data-type="120"><span aria-hidden="true">$</span><code>python -q</code></div>
+        <div class="session-source" data-session-step data-delay="150" data-type="65"><span class="session-repl-prompt" aria-hidden="true">>>></span><code><span class="syntax-keyword">import</span> json</code></div>
+        <div class="session-source" data-session-step data-delay="85" data-type="80"><span class="session-repl-prompt" aria-hidden="true">>>></span><code><span class="syntax-keyword">from</span> pathlib <span class="syntax-keyword">import</span> Path</code></div>
+        <div class="session-source" data-session-step data-delay="115" data-type="160"><span class="session-repl-prompt" aria-hidden="true">>>></span><code>fixture = Path(<span class="syntax-string">"contracts/examples/mock.json"</span>)</code></div>
+        <div class="session-source" data-session-step data-delay="175" data-type="120"><span class="session-repl-prompt" aria-hidden="true">>>></span><code>demo = json.loads(fixture.read_text(encoding=<span class="syntax-string">"utf-8"</span>))</code></div>
+        <div class="session-source" data-session-step data-delay="165" data-type="190"><span class="session-repl-prompt" aria-hidden="true">>>></span><code>case = next(c <span class="syntax-keyword">for</span> c <span class="syntax-keyword">in</span> demo[<span class="syntax-string">"leads"</span>] <span class="syntax-keyword">if</span> c[<span class="syntax-string">"pattern_id"</span>] == <span class="syntax-string">"P2"</span>)</code></div>
+        <div class="session-source" data-session-step data-delay="235" data-type="95"><span class="session-repl-prompt" aria-hidden="true">>>></span><code>print(case[<span class="syntax-string">"hypothesis"</span>])</code></div>
+        <div class="session-log" data-session-step data-delay="110">AP clerk appears on many duplicate-looking payments.</div>
+        <div class="session-source" data-session-step data-delay="380" data-type="95"><span class="session-repl-prompt" aria-hidden="true">>>></span><code><span class="syntax-keyword">for</span> record <span class="syntax-keyword">in</span> demo[<span class="syntax-string">"evidence"</span>]:</code></div>
+        <div class="session-source" data-session-step data-delay="115" data-type="110"><span class="session-repl-prompt" aria-hidden="true">...</span><code>    <span class="syntax-keyword">if</span> record[<span class="syntax-string">"lead_id"</span>] == case[<span class="syntax-string">"lead_id"</span>]:</code></div>
+        <div class="session-source" data-session-step data-delay="125" data-type="140"><span class="session-repl-prompt" aria-hidden="true">...</span><code>        print(record[<span class="syntax-string">"zip_path"</span>], record[<span class="syntax-string">"quote"</span>], sep=<span class="syntax-string">": "</span>)</code></div>
+        <div class="session-source" data-session-step data-delay="180" data-type="32"><span class="session-repl-prompt" aria-hidden="true">...</span><code></code></div>
+        <div class="session-log" data-session-step data-delay="55">opening_items/all.csv: Duplicate payment reversed</div>
+        <div class="session-source" data-session-step data-delay="300" data-type="90"><span class="session-repl-prompt" aria-hidden="true">>>></span><code>print(case[<span class="syntax-string">"status"</span>])</code></div>
+        <div class="session-log" data-session-step data-delay="120">cleared</div>
+        <div class="session-source" data-session-step data-delay="150" data-type="50"><span class="session-repl-prompt" aria-hidden="true">>>></span><code>exit()</code></div>
+        <div class="session-idle" data-session-step data-delay="160"><span aria-hidden="true">$ <span class="session-caret"></span></span></div>
+      </div></div>
+      <div class="session-result"><svg viewBox="0 0 200 42" width="160" height="34" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round"><path d="M37 5h24l10 10v22H37zM61 5v10h10M43 21h20m-20 6h13M128 5h24l10 10v22h-34zM152 5v10h10"/><path d="M78 14h42m-6-5 6 5-6 5M120 29H78m6-5-6 5 6 5M137 25l4 4 9-10" stroke-width="1.7"/></svg><span>A payment traced to its reversal</span></div>
+    </div>
+    <footer class="session-footer"><div><h3>Audit Clue</h3><p>Trace a ledger anomaly to the records behind it.</p><span class="project-stack">TypeScript · Bun · ClickHouse · React</span></div><a draggable="false" href="code.html?nav=6a198bf7#project-audit-clue">Explore the project <span aria-hidden="true">↗</span></a></footer>
   </article>
 </div>
 
@@ -590,7 +617,7 @@
   <script defer src="interactions.js?v=65fdfd93"></script>
   <script defer src="cursor.js?v=836db8cc"></script>
   <script defer src="portal-transitions.js?v=d4060e4b"></script>
-  <script defer src="search.js?v=38d6c5d6" data-search-index="search-index.json?v=3694db0e"></script>
+  <script defer src="search.js?v=38d6c5d6" data-search-index="search-index.json?v=ad0ce8e7"></script>
   <script defer src="cite.js?v=382b33f5"></script>
   <script defer src="bio-popovers.js?v=852f18fa"></script>
   <script defer src="comment-identity.js?v=dddce228"></script>

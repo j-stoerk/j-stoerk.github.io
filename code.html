@@ -86,7 +86,7 @@
         <p>Each repository has a different starting point: a notebook, a simulated scene, an instrument configuration or an editable application. The project notes below identify the inputs and checks worth inspecting first. For comparisons, the data split, task order and configuration belong with the final score. For a new material or machine, those assumptions need to be checked again.</p>
       </div>
     </section>
-    <nav class="collection-jump" aria-label="Project categories"><a draggable="false" href="#project-forgetting">Learning</a><a draggable="false" href="#project-thermal">Materials</a><a draggable="false" href="#project-t2t">Robotics</a><a draggable="false" href="#project-chargewise">Energy</a><a draggable="false" href="#project-helao">Lab automation</a></nav>
+    <nav class="collection-jump" aria-label="Project categories"><a draggable="false" href="#project-forgetting">Learning</a><a draggable="false" href="#project-thermal">Materials</a><a draggable="false" href="#project-t2t">Robotics</a><a draggable="false" href="#project-chargewise">Energy</a><a draggable="false" href="#project-helao">Lab automation</a><a draggable="false" href="#project-audit-clue">Auditing</a></nav>
         <section class="section" id="software">
       <div class="section-head"><h2>Research software</h2></div>
 
@@ -142,6 +142,19 @@
           <a draggable="false" class="software-art" href="post-chargewise.html?nav=6a198bf7"><img draggable="false" src="images/blog-covers/post-chargewise.svg" alt="Fleet charging schedules within a grid power limit" width="1200" height="675" loading="lazy"></a>
           <div class="software-copy"><h3>ChargeWise</h3><span class="project-stack"><span class="sr-only">Stack: </span>Python · OR-Tools · FastAPI · React</span><p>A fleet can have enough installed charging power and still need a better schedule. ChargeWise meets departure-energy targets while checking plug occupancy, compatibility, vehicle limits and shared site power.</p><dl class="project-notes"><div><dt>Work with</dt><dd>Editable vehicles, chargers, prices, tariffs and simulated outages.</dd></div><div><dt>Inspect</dt><dd>An OR-Tools schedule and independent allocation checks. The public demo uses synthetic data and a local-summary assistant.</dd></div></dl><div class="project-links"><a draggable="false" class="outline-action" href="chargewise/index.html?nav=6a198bf7">Try the live demo ↗</a><a draggable="false" href="https://github.com/j-stoerk/nebiusxnvidia_hackathon" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a draggable="false" href="post-chargewise.html?nav=6a198bf7">Methods and billing assumptions ↗</a></div></div>
         </div>
+        <div class="item software-project" id="project-audit-clue">
+          <figure class="software-art"><img draggable="false" src="images/blog-covers/post-who-cooked-the-books.svg" alt="A paid invoice beside a signed receiving note and an empty warehouse log." width="1200" height="675" loading="lazy" decoding="async"></figure>
+          <div class="software-copy">
+            <h3>Audit Clue</h3>
+            <span class="project-stack"><span class="sr-only">Stack: </span>TypeScript · Bun · ClickHouse · React</span>
+            <p>Which document would explain a suspicious payment? Audit Clue lets an auditor follow a ledger entry back to the invoice, receipt or approval behind it.</p>
+            <dl class="project-notes">
+              <div><dt>Team</dt><dd>I built this with Leonardo Bornhäußer and Richard Kasendu for Cortea’s challenge at the Big Berlin Hack.</dd></div>
+              <div><dt>My contribution</dt><dd>The request planner shows which records an auditor is about to request and what question they could settle before spending a unit.</dd></div>
+            </dl>
+            <div class="project-links"><a draggable="false" class="outline-action" href="https://github.com/j-stoerk/audit-clue" target="_blank" rel="noopener noreferrer">GitHub fork ↗</a><a draggable="false" href="https://youtu.be/B0A4E689NRU" target="_blank" rel="noopener noreferrer">Watch the recorded demo ↗</a></div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -158,7 +171,7 @@
   <script defer src="interactions.js?v=65fdfd93"></script>
   <script defer src="cursor.js?v=836db8cc"></script>
   <script defer src="portal-transitions.js?v=d4060e4b"></script>
-  <script defer src="search.js?v=38d6c5d6" data-search-index="search-index.json?v=3694db0e"></script>
+  <script defer src="search.js?v=38d6c5d6" data-search-index="search-index.json?v=ad0ce8e7"></script>
   <script defer src="earth-coastlines.js?v=8b5fa9e0"></script>
   <script defer src="earth-orbit.js?v=29fb9910"></script>
   <script defer src="solar-page-light.js?v=60367ce7"></script>
