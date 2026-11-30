@@ -1,0 +1,26 @@
+.audit-records {
+  margin: var(--space-5) 0 var(--space-6);
+  border-block: 1px solid var(--color-border);
+}
+.audit-records details + details {
+  border-top: 1px solid var(--color-divider);
+}
+.audit-records summary {
+  padding: var(--space-3) var(--space-2);
+  color: var(--color-primary);
+  font-weight: 600;
+  cursor: pointer;
+}
+.audit-records details p {
+  margin: 0 var(--space-2) var(--space-4);
+  line-height: 1.65;
+}
+figure.audit-team {
+  margin: var(--space-6) 0;
+}
+.audit-team img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+}

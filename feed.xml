@@ -7,6 +7,13 @@
     <language>en</language>
     <atom:link href="https://j-stoerk.github.io/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Who cooked the books?</title>
+      <link>https://j-stoerk.github.io/post-who-cooked-the-books.html</link>
+      <guid isPermaLink="true">https://j-stoerk.github.io/post-who-cooked-the-books.html</guid>
+      <pubDate>Sun, 29 Nov 2026 18:00:00 +0100</pubDate>
+      <description>Inside the fictional case files from Cortea’s audit challenge, the mistakes we made investigating them, and a weekend-sized encounter with the bitter lesson.</description>
+    </item>
+    <item>
       <title>When Does the Backbone Have to Move?</title>
       <link>https://j-stoerk.github.io/post-backbone-move.html</link>
       <guid isPermaLink="true">https://j-stoerk.github.io/post-backbone-move.html</guid>
