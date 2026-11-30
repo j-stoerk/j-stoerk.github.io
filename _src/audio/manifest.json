@@ -196,5 +196,14 @@
     "sha256": "d911b69420b3897b7cad04bd4a997073cdcf296fd4d698b0393b213ab49a7205",
     "url": "https://github.com/j-stoerk/j-stoerk.github.io/releases/download/blog-narration/post-text-to-trajectory-d911b69420b3897b.mp3",
     "voice": "af_heart"
+  },
+  "post-who-cooked-the-books.html": {
+    "bytes": 2901231,
+    "engine": "Kokoro-82M v1.0",
+    "file": "post-who-cooked-the-books-108d3bbc1441d89e.mp3",
+    "seconds": 362.56,
+    "sha256": "108d3bbc1441d89ea1b43cf9cc99d69ca1567ef4ac602586aa50417eb4f9cd31",
+    "url": "https://github.com/j-stoerk/j-stoerk.github.io/releases/download/blog-narration/post-who-cooked-the-books-108d3bbc1441d89e.mp3",
+    "voice": "af_heart"
   }
 }
