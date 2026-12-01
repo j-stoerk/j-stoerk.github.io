@@ -198,12 +198,12 @@
     "voice": "af_heart"
   },
   "post-who-cooked-the-books.html": {
-    "bytes": 2901231,
+    "bytes": 2193519,
     "engine": "Kokoro-82M v1.0",
-    "file": "post-who-cooked-the-books-108d3bbc1441d89e.mp3",
-    "seconds": 362.56,
-    "sha256": "108d3bbc1441d89ea1b43cf9cc99d69ca1567ef4ac602586aa50417eb4f9cd31",
-    "url": "https://github.com/j-stoerk/j-stoerk.github.io/releases/download/blog-narration/post-who-cooked-the-books-108d3bbc1441d89e.mp3",
+    "file": "post-who-cooked-the-books-aac0245911f509c7.mp3",
+    "seconds": 274.08,
+    "sha256": "aac0245911f509c736db2a32cde6110d19e62d7d9f9da4045c6ede50df365640",
+    "url": "https://github.com/j-stoerk/j-stoerk.github.io/releases/download/blog-narration/post-who-cooked-the-books-aac0245911f509c7.mp3",
     "voice": "af_heart"
   }
 }
