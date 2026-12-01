@@ -24,3 +24,16 @@ figure.audit-team {
   height: auto;
   border-radius: var(--radius-md);
 }
+figure.audit-leaderboard {
+  max-width: 62ch;
+  margin: var(--space-5) 0;
+}
+.audit-leaderboard img {
+  display: block;
+  width: min(100%, 21rem);
+  height: auto;
+}
+.audit-leaderboard figcaption {
+  font-size: var(--text-sm);
+  text-align: start;
+}
