@@ -1,0 +1,35 @@
+/* The embedded SVGs inherit this color scheme from the site's explicit toggle. */
+.minute-figure {
+  margin: var(--space-6) 0;
+}
+.minute-figure a {
+  display: block;
+  padding: clamp(4px, 1vw, 12px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  cursor: zoom-in;
+}
+.minute-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  color-scheme: light;
+}
+[data-theme="dark"] .minute-figure img {
+  color-scheme: dark;
+}
+.minute-figure figcaption {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  color: var(--color-text-muted);
+}
+.minute-log {
+  padding: var(--space-3) var(--space-4);
+  margin: var(--space-4) 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-2);
+  overflow-x: auto;
+}

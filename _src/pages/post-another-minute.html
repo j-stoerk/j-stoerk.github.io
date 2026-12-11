@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What Can a Model Do With Another Minute? · Julius Störk</title>
+  <meta name="description" content="One hidden function and six experiments on what a model can do with more compute, a shorter notebook or one well-chosen observation." />
+  <link rel="canonical" href="https://j-stoerk.github.io/post-another-minute.html" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="alternate" type="application/rss+xml" title="Julius Störk · Research notes" href="feed.xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Julius Störk" />
+  <meta property="og:title" content="What Can a Model Do With Another Minute?" />
+  <meta property="og:description" content="One hidden function and six experiments on what a model can do with more compute, a shorter notebook or one well-chosen observation." />
+  <meta property="og:url" content="https://j-stoerk.github.io/post-another-minute.html" />
+  <meta property="article:published_time" content="2026-12-06" />
+  <meta property="article:modified_time" content="2026-12-12" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "What Can a Model Do With Another Minute?", "description": "One hidden function and six experiments on what a model can do with more compute, a shorter notebook or one well-chosen observation.", "datePublished": "2026-12-06", "dateModified": "2026-12-12", "url": "https://j-stoerk.github.io/post-another-minute.html", "author": {"@type": "Person", "name": "Julius Störk", "url": "https://j-stoerk.github.io/"}}</script>
+  <!--#HEAD_ASSETS-->
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <!--#TOPBAR-->
+  <main id="main" class="content">
+    <!--#POST_BACKGROUND-->
+    <a class="back-link" href="blog.html">All posts</a>
+    <article class="post" id="another-minute">
+      <div class="post-cover media-cover"><div class="media">
+        <svg xmlns="http://www.w3.org/2000/svg" class="cover-art" viewBox="0 0 1200 675" preserveAspectRatio="xMidYMid slice" role="img" aria-label="One call to f with inputs zero and one splits two possible rules. Returning the left input gives zero, and returning the right input gives one.">
+          <defs>
+            <linearGradient id="minute-paper" x2="1" y2="1"><stop stop-color="#f0f3f5"/><stop offset="1" stop-color="#eae6d9"/></linearGradient>
+            <pattern id="minute-ruling" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#718a9f" stroke-opacity=".14" stroke-width="1"/></pattern>
+          </defs>
+          <rect width="1200" height="675" fill="url(#minute-paper)"/>
+          <rect width="1200" height="675" fill="url(#minute-ruling)"/>
+          <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <g stroke="#8da0ab" stroke-width="1.4" opacity=".8"><path d="M152 139h24m-12-12v24m864-12h24m-12-12v24M152 536h24m-12-12v24m864-12h24m-12-12v24"/></g>
+            <path d="M382 338h52q24 0 36-24l39-79q12-24 36-24h66" stroke="#386b97" stroke-width="7"/>
+            <path d="M382 338h52q24 0 36 24l39 79q12 24 36 24h66" stroke="#a5773b" stroke-width="7"/>
+            <path d="M830 211h86" stroke="#386b97" stroke-width="7"/><path d="M830 465h86" stroke="#a5773b" stroke-width="7" stroke-dasharray="12 10"/>
+            <circle cx="431" cy="338" r="8" fill="#435b6b" stroke="#eef0ea" stroke-width="3"/>
+            <rect x="162" y="278" width="228" height="120" rx="14" fill="#d0d6d5" opacity=".55" transform="translate(4 6)"/>
+            <rect x="162" y="278" width="228" height="120" rx="14" fill="#faf8ef" stroke="#687e88" stroke-width="3"/>
+            <rect x="584" y="166" width="254" height="90" rx="12" fill="#e1eaf2" stroke="#6585a2" stroke-width="2.8"/>
+            <rect x="584" y="420" width="254" height="90" rx="12" fill="#f3e7d4" stroke="#a38457" stroke-width="2.8"/>
+            <circle cx="968" cy="211" r="50" fill="#d1dfed" stroke="#386b97" stroke-width="4"/>
+            <circle cx="968" cy="465" r="50" fill="#edddc5" stroke="#a5773b" stroke-width="4"/>
+          </g>
+          <g text-anchor="middle" font-family="sans-serif" fill="#304e64">
+            <text x="276" y="350" font-family="monospace" font-size="39" font-weight="600">f(0, 1)</text>
+            <text x="711" y="222" font-size="35" font-weight="550">Return left</text>
+            <text x="711" y="476" font-size="35" font-weight="550" fill="#725731">Return right</text>
+            <text x="968" y="229" font-size="52" font-weight="650">0</text>
+            <text x="968" y="483" font-size="52" font-weight="650" fill="#725731">1</text>
+          </g>
+        </svg>
+      </div></div>
+      <header class="post-header">
+        <p class="post-meta"><time datetime="2026-12-06">6 December 2026</time> · AI scaling &amp; inference · 13 min read</p>
+        <h1>What Can a Model Do With Another Minute?</h1>
+      </header>
+      <!--#POST_CONTEXT-->
+      <div class="prose">
+        <p>I flip a fair coin. Heads, I install a function that returns its <strong>left</strong> argument. Tails, it returns its <strong>right</strong> argument. The model knows the rules. Here’s the log.</p>
+
+        <pre class="minute-log"><code>f(0, 0) → 0
+f(1, 1) → 1</code></pre>
+
+        <p>Which function did I install?</p>
+
+        <p>The model has another minute. It can write Python or ask five copies of itself. I can even open the rest of the log. It consists of those same two lines repeated several thousand times.</p>
+
+        <p>If the model has access to the function, I hope it tries <code>f(0, 1)</code>. With only the log, fifty-fifty is the right answer. Either response could fit on one line. Getting a model to choose the right one seems like a better use of a scaling experiment than counting how many tokens it writes before it stops.</p>
+
+        <figure class="minute-figure"><a href="figures/another-minute/which-call.svg" aria-label="Open full-size figure. Two truth tables. The rules agree on inputs 00 and 11. Either mixed input distinguishes them."><img src="figures/another-minute/which-call.svg" alt="Two truth tables. The rules agree on inputs 00 and 11. Either mixed input distinguishes them." width="5184" height="1800" loading="lazy" decoding="async"></a><figcaption>The recorded calls cover the diagonal. Reading either mixed-input cell reveals which function was installed.</figcaption></figure>
+
+        <h2 id="where-the-compute-goes">Where the compute goes</h2>
+
+        <p>The original language-model scaling papers specified what they were counting. For a dense transformer, a useful approximation to training compute is \(C \approx 6ND\), where \(N\) is the number of non-embedding parameters and \(D\) the number of training tokens. Holding \(C\) fixed forces a choice. Chinchilla used roughly the training compute of Gopher on a smaller model trained on more tokens, and improved across a broad set of evaluations. Even token count leaves a question open. Reading the same derivation in several textbooks may help a model learn it. All the textbooks could have inherited the same typo. <sup class="cite">[<a href="#ref-1">1</a>, <a href="#ref-2">2</a>]</sup></p>
+
+        <p>After training, I can spend the next unit of compute on a longer attempt, another candidate, or a check on a result already in hand. A recurrent transformer offers a fourth choice. A hidden state passes through the same block of weights again before the model emits another token. Combine recurrence with a mixture of experts and the figures for <em>weights stored</em>, <em>weights activated per pass</em> and <em>passes per token</em> can all move separately. If a model will answer similar questions for years, it may also pay to train a smaller one for longer. Roberts and colleagues found that including repeated inference in the bill shifted their optimum in that direction. <sup class="cite">[<a href="#ref-3">3</a>, <a href="#ref-4">4</a>, <a href="#ref-5">5</a>]</sup></p>
+
+        <p>What would doubling the data mean for an agent? I could let it attempt the same puzzle twice, or send it to a second environment where its favourite shortcut fails. An October study varies tasks, environments, trajectories and reward frequency separately. Memory raises a related question. What interested me about <a href="post-convmem.html">ConvMem</a> was how many times a fact had to survive summarisation on its way to the answer. <em>The witness did not see the second car</em> is a precarious sentence to send through a dozen rewrites. Lose one word and the model has remembered the opposite event. <sup class="cite">[<a href="#ref-6">6</a>]</sup></p>
+
+        <h2 id="an-afternoon-with-an-integer">An afternoon with an integer</h2>
+
+        <p>Consider 4,894,129. I can read every digit and still be unsure whether it’s prime. A short calculation turns up \(41 \times 119{,}369\). My belief changes even though the number on the page stays put. This is the sort of <em>logical uncertainty</em> that makes extra thinking valuable. A model can spend another pass discovering a consequence of two statements that were in its context all along. <sup class="cite">[<a href="#ref-7">7</a>]</sup></p>
+
+        <p>The coin sets a different limit. Let \(H\) be the function I installed, \(D\) the diagonal log and \(Z\) the model’s private scratchpad. I tossed the coin after training. Until the model calls the function, it constructs \(Z\) from the log and its own independent randomness. Hence</p>
+
+        <div class="equation">$$P(H=\mathrm{left}\mid D,Z)=P(H=\mathrm{left}\mid D)=\frac{1}{2}.$$</div>
+
+        <p>Computation can still find the question that exposes the hidden bit. I’d like the model to notice when that question is worth asking. At the moment the decision often falls to the person watching the spinner.</p>
+
+        <p>OpenAI’s <em>Jagged Frontier</em> report offers a reason to take that distinction seriously. Its internal agents were much more successful at monitoring training runs than at launching them. Both jobs would fit under “training” on a timesheet. Only one starts with a live system already producing observations. I’d like to repeat the comparison with control over when those observations arrive. <sup class="cite">[<a href="#ref-8">8</a>]</sup></p>
+
+        <p>METR’s 50% time horizon is the task duration, measured in human expert time, at which an agent’s fitted success probability reaches one half. Its November update found a rapidly lengthening horizon on the combined task suite. For a companion experiment I’d let one agent see feedback after each consequential choice and deliver the other agent’s feedback at the end. They can have the same model, tools and compute. How long does each keep going in the wrong direction? <sup class="cite">[<a href="#ref-9">9</a>]</sup></p>
+
+        <h2 id="six-scaling-experiments">Six scaling experiments</h2>
+
+        <p>For the coin I can write down exactly what the model knows, what it may ask and what would settle the bet. I’d like that degree of specificity for six harder questions.</p>
+
+        <p>In each experiment, sample a world \(H\), show the model a partial record, and ask it to make a decision \(a\). The experimenter knows the world well enough to score the decision. Let \(x\) be the condition I vary, such as the number of witnesses or the delay before a clue arrives. Let \(B=(C,M,Q)\) cap total inference compute, persistent memory in bits and external observations. The curve I’d plot for a policy \(\pi\) is its expected loss on fresh worlds,</p>
+
+        <div class="equation">$$R_\pi(x;B)=\mathbb E\!\left[\ell(a_\pi,H)\mid x,B\right].$$</div>
+
+        <p>Suppose I can afford one more call to the function, or twice as much scratch work. I can plot the drop in risk from each change at the same starting budget. On the diagonal log, one mixed-input call takes the lowest attainable error from a half to zero. Doubling the scratch work leaves it at a half. When I’m trying to factor the integer, I’d gladly trade access to that particular function for a few more divisions. I’d run the proposed strategy and its simplest baseline on the same held-out worlds. A checker’s calls count toward compute. A note that survives a reset counts toward memory. Repeated runs on one world stay together when estimating uncertainty. These details matter most when a proposed strategy appears to win by a little.</p>
+
+        <h3 id="how-many-incompatible-worlds-can-it-keep-alive">How many incompatible worlds can it keep alive?</h3>
+
+        <p>Suppose a model reads \(K\) witness accounts. Each witness names one of two exits, left or right. In this toy problem the choices are independent fair bits \(Y_1,\ldots,Y_K\). Much later a clue identifies the only reliable witness, \(J\), chosen uniformly. The clue contains the witness’s identity. The notebook has to supply the exit.</p>
+
+        <p>The model has \(M\) bits to write its notebook before it sees the clue. Its score is \(A(K,M)=P(\hat Y_J=Y_J)\). A dull but honest baseline stores \(\min(M,K)\) reports verbatim and guesses on the rest. For an integer bit budget its accuracy is exactly</p>
+
+        <div class="equation">$$A_{\mathrm{copy}}(K,M)=\frac{1}{2}+\frac{\min(M,K)}{2K}.$$</div>
+
+        <p>With three witnesses and one bit, there’s a better trick. Write down the majority exit and name it for any witness the clue selects. It wins three quarters of the time. Copying one witness wins only two thirds. I’d like to see which trick a model invents and what it does on the cases where the dissenter matters.</p>
+
+        <p>Perfect recall for every possible clue needs at least \(K\) bits. There are \(2^K\) possible report strings, and any two that share a note disagree somewhere. To test a language model I’d hide the original context after the note is written, then fork the same note across <em>all</em> choices of reliable witness. A fluent summary can sound perfectly adequate right up to the moment the least fashionable witness turns out to be right.</p>
+
+        <figure class="minute-figure"><a href="figures/another-minute/witness-memory.svg" aria-label="Open full-size figure. Accuracy of a copy-or-guess notebook as the number of witness reports increases, at two fixed memory budgets."><img src="figures/another-minute/witness-memory.svg" alt="Accuracy of a copy-or-guess notebook as the number of witness reports increases, at two fixed memory budgets." width="5184" height="2016" loading="lazy" decoding="async"></a><figcaption>Verbatim storage gives an exact reference curve. Once the number of reports exceeds the bit budget, the unstored reports start contributing guesses.</figcaption></figure>
+
+        <h3 id="how-different-can-it-make-its-own-mistakes">How different can it make its own mistakes?</h3>
+
+        <p>Suppose I inspect ten solutions and find one that works. I can report a success if I know the answer key. Which solution would the model have submitted while I was out of the room?</p>
+
+        <p>Require the checker to select one of the candidates. An incorrect submission comes from two disjoint events.</p>
+
+        <div class="equation">$$P(\mathrm{wrong})=P(\mathrm{all\ wrong})+P(\mathrm{some\ correct,\ selected\ wrong}).$$</div>
+
+        <p>I’d spend a fixed token allowance on ordinary sampling in one arm. In the other I’d divide it among a diagram, a conservation argument and a small executable example. Both arms use the same fallible checker. I’d count both kinds of failure. Tahmasebi and Weber tried a related intervention in November. On graph problems where the numbering of the nodes affected the answer, spending forward passes on equivalent rewritings helped more than resampling one prompt. I’d like to know when that extra coverage survives the final selection. <sup class="cite">[<a href="#ref-10">10</a>, <a href="#ref-11">11</a>]</sup></p>
+
+        <figure class="minute-figure"><a href="figures/another-minute/shared-errors.svg" aria-label="Open full-size figure. Exact majority error for independent errors, a mixture of shared and independent errors, and perfectly shared errors."><img src="figures/another-minute/shared-errors.svg" alt="Exact majority error for independent errors, a mixture of shared and independent errors, and perfectly shared errors." width="5184" height="2016" loading="lazy" decoding="async"></a><figcaption>Toy binary vote. Each candidate errs with probability 0.2. On a fraction ρ of tasks the voters share one error draw. On the rest they err independently. The curves are exact under these assumptions.</figcaption></figure>
+
+        <p>The middle curve shows how a few shared mistakes can dominate the result. For odd \(k\), write \(b_k(p)\) for the probability that a majority of \(k\) independent voters with error rate \(p\) are wrong. In the mixture shown above, majority error is \(\rho p+(1-\rho)b_k(p)\). For \(p\lt 1/2\), the limit is \(\rho p\). Spending more on candidates gets expensive near that floor. I’d measure the individual error rate again at each budget. Splitting the same compute among more candidates can make each attempt worse.</p>
+
+        <h3 id="how-precisely-can-it-change-its-mind">How precisely can it change its mind?</h3>
+
+        <p>Here’s a correction I’d try on a model. Three conclusions are \(b=a\land u\), \(c=b\lor v\) and \(d=a\oplus w\). Initially \(a=u=v=1\) and \(w=0\). I tell the model that \(a\) should have been zero. It needs to change \(b\) and \(d\). It should keep \(c\) true because \(v\) still supports it. A model that diligently retracts <em>every</em> downstream conclusion has made a new mistake.</p>
+
+        <figure class="minute-figure"><a href="figures/another-minute/revision.svg" aria-label="Open full-size figure. Three logic gates after a corrected premise. Outputs b and d flip while c stays true because v provides independent support."><img src="figures/another-minute/revision.svg" alt="Three logic gates after a corrected premise. Outputs b and d flip while c stays true because v provides independent support." width="5184" height="1548" loading="lazy" decoding="async"></a><figcaption>The old and new values make overcorrection visible. Node c is downstream of the change and keeps its value.</figcaption></figure>
+
+        <p>Start each trial with a verified solution. After correcting one premise, recompute the ground truth and split the conclusions into those whose values changed (\(D\)) and those that kept their old values (\(U\)). Use trials containing both kinds. I’d report both error rates and average them with equal weight,</p>
+
+        <div class="equation">$$R_{\mathrm{edit}}=\frac{1}{2}\left(\mathrm{error}_{D}+\mathrm{error}_{U}\right).$$</div>
+
+        <p>Increase the depth of the dependency graph under a fixed revision budget. Compare targeted revision with rerunning the whole calculation within that budget. If an agent keeps its score only because almost everything stayed the same, the two error rates will show it. My earlier work on forgetting looks at which old predictions survive a weight update. Here I’m asking the question within a single conversation. <a href="post-geometry-of-forgetting.html">The Geometry of Forgetting</a></p>
+
+        <h3 id="what-can-one-bit-teach-it">What can one bit teach it?</h3>
+
+        <p>Hide two independent fair bits, \(X\) and \(Y\). The model may ask one yes-or-no question before it learns what it will be asked to predict. Three quarters of the time the final question concerns \(X\). The rest of the time it concerns \(Y\).</p>
+
+        <p>Asking for \(X\), asking for \(Y\) and asking for their parity each returns one full bit of information about the hidden pair. Their values for the decision are quite different. Under zero–one loss, the reductions in expected error are \(3/8\), \(1/8\) and zero respectively. Knowing the parity still leaves each individual bit equally likely to be zero or one.</p>
+
+        <p>In general let \(r_t\) be the minimum expected loss for downstream task \(t\) before asking, and \(r_t(b)\) that loss after reply \(b\). For a task drawn independently of the world, the value of a question \(q\) is</p>
+
+        <div class="equation">$$V(q)=\mathbb E_t[r_t]-\mathbb E_{t,b}[r_t(b)],\qquad b=q(H).$$</div>
+
+        <p>I’d increase the number of downstream tasks while keeping the reply to one bit, and compare the agent’s question with a random allowed split. In small worlds I can enumerate the allowed questions and score the model’s choice by \(\max_q V(q)-V(q_\pi)\). I’d then measure how much of that value the model actually uses after the reply. A model can ask a superb question and still misread the answer.</p>
+
+        <h3 id="how-long-can-it-leave-a-useful-doubt">How long can it leave a useful doubt?</h3>
+
+        <p>A model recommends a change. Weeks later a result arrives that should reopen one of its assumptions. The model that made the recommendation has been replaced. Its successor has inherited one short note.</p>
+
+        <p>Pass a fixed-size notebook through \(g\) generations, each handling fresh cases under the same memory limit. At the end, reveal delayed evidence on a randomly chosen old case. Its interpretation depends on a detail from the original case file. The successor has access to that detail only if it survived in the notebook. Some results confirm the earlier advice and some reverse it. Let \(p_g\) be the successor’s probability for a binary outcome \(Y\) after reading the note and evidence. Let \(p_\varnothing\) be its forecast on a matched trial with the same evidence and an empty note. The surviving value of the notebook is a difference in Brier scores,</p>
+
+        <div class="equation">$$D(g)=\mathbb E\!\left[(p_\varnothing-Y)^2-(p_g-Y)^2\right].$$</div>
+
+        <p>I’d compare a prose summary, a copied note and a note the model writes as a conditional prediction. “If the residual changes sign on the next batch, recheck line four” is the sort of sentence I’d want to inherit. Plotting \(D(g)\) separately for confirmations and reversals would show whether the notebook helped the successor spot a mistake or merely made it more confident in the original advice.</p>
+
+        <h3 id="can-it-invent-a-thought-that-makes-a-smaller-model-cleverer">Can it invent a thought that makes a smaller model cleverer?</h3>
+
+        <p>A strong model sees a family of puzzles and has time to invent a notation, diagram or small language. It writes one page of instructions and retires. A smaller frozen model opens the page. Only then do we draw the puzzles it has to solve.</p>
+
+        <p>Pick a target accuracy in advance. Measure the recipient’s compute per fresh puzzle with ordinary instructions (\(c_0\)) and with the invention (\(c_1\)), including the cost of reading it. If inventing and preparing the page cost \(F\) in the same compute units, the net saving after \(n\) uses is</p>
+
+        <div class="equation">$$G(n)=n(c_0-c_1)-F.$$</div>
+
+        <p>When \(c_1\lt c_0\), the invention pays for itself beyond \(F/(c_0-c_1)\) uses. If a recipient misses the accuracy target, record that failure before comparing costs. I’d include an equally long worked-example sheet as a control, then try recipients the inventor never saw. This is the experiment I most want to watch. I wonder what the model equivalent of an auxiliary line in geometry would look like, and whether I’d recognise it.</p>
+
+        <h2 id="back-to-the-coin">Back to the coin</h2>
+
+        <p>Hume’s problem of induction is easy to recognise in a scaling plot. The plotted points come from checkpoints we can test. The next point is a prediction. There’s a second extrapolation I find easier to miss. Suppose the loss curve continues exactly as predicted. Why should that mean the next model will keep two rival explanations alive for longer? I’d run the witness experiment on those same checkpoints and look for the first pair whose rankings disagree. <a href="post-lesswrong-hume.html">Getting Less Wrong Without Becoming Certain</a></p>
+
+        <p>My PhD supplies a less tidy version of the one-bit problem. In electrode manufacturing, through-plane thermal conductivity in graphite electrodes can dip during calendering and then recover. Evolving particle contacts and turning graphite flakes can both contribute. Faced with two models that fit the curve, I’d ask an agent to choose one measurement on the same sheets and commit to the predictions <em>before</em> it sees the result. A texture measurement near the dip is my own first choice. I’d be interested in a cheaper measurement if the agent could show me where the predictions diverge. That’s the connection I see to AAAI-27’s Bench2Evidence Bridge. A benchmark can score whether the agent chose the informative measurement. A lab deciding whether to follow its advice also needs to know whether the two predictions differ by enough for its instrument to resolve them. <a href="post-calendering-u-shape.html">The calendering U-shape</a> · <a href="https://bench-to-evidence.github.io/">Bench2Evidence</a></p>
+
+        <p>For the coin, I’d run one last control. Disconnect the query button and let it report honestly that the call failed. On the working interface, I want the model to name the function. On the broken one, my favourite answer is also the shortest.</p>
+
+        <p>“I tried. It could still be either one.”</p>
+      </div>
+      <section class="post-references" aria-label="References">
+        <h2>References</h2>
+        <ol>
+          <li id="ref-1">Kaplan et al. (2020). <a href="https://arxiv.org/abs/2001.08361">Scaling Laws for Neural Language Models.</a></li>
+          <li id="ref-2">Hoffmann et al. (2022). <a href="https://arxiv.org/abs/2203.15556">Training Compute-Optimal Large Language Models.</a></li>
+          <li id="ref-3">Geiping et al. (2025). <a href="https://arxiv.org/abs/2502.05171">Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach.</a></li>
+          <li id="ref-4">Chen, Goyal &amp; Krishnamoorthi (2026). <a href="https://arxiv.org/abs/2609.40316">Scaling Laws for Looped Mixture of Experts.</a></li>
+          <li id="ref-5">Roberts et al. (2026). <a href="https://arxiv.org/abs/2604.01411">Test-Time Scaling Makes Overtraining Compute-Optimal.</a></li>
+          <li id="ref-6">He et al. (2026). <a href="https://arxiv.org/abs/2610.23946">How Data Scales in Agentic Reinforcement Learning: Laws and Synthesis Strategies.</a></li>
+          <li id="ref-7">Garrabrant et al. (2016). <a href="https://arxiv.org/abs/1609.03543">Logical Induction.</a></li>
+          <li id="ref-8">OpenAI (18 November 2026). <a href="https://openai.com/index/research-acceleration-jagged-frontier/">Research acceleration: The jagged frontier.</a></li>
+          <li id="ref-9">METR (20 November 2026). <a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/">AI R&amp;D-relevant model capabilities are improving rapidly and are getting harder to measure.</a></li>
+          <li id="ref-10">Tahmasebi &amp; Weber (2026). <a href="https://arxiv.org/abs/2611.24032">Test-Time Symmetrization: Scaling Laws for Model-Agnostic Learning under Structure.</a></li>
+          <li id="ref-11">Iyengar (2026). <a href="https://arxiv.org/abs/2610.23255">Sample, Mix, or Verify? Allocating Test-Time Compute under Imperfect Verifiers.</a></li>
+        </ol>
+      </section>
+    </article>
+    <nav class="post-pager" aria-label="More posts"><a href="post-who-cooked-the-books.html"><span class="eyebrow">Previous post</span><span class="post-pager-title">Who cooked the books?</span></a></nav>
+  </main>
+  <!--#FOOTER-->
+  <!--#SCRIPTS-->
+</body>
+</html>

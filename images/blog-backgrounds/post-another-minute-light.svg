@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1800" viewBox="0 0 1000 1800" fill="none"><style>.art-ink,
+.art-ink-soft,
+.art-hair,
+.art-blue,
+.art-gold {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.art-ink {
+  stroke: rgba(38, 48, 62, .42);
+  stroke-width: 1.6;
+}
+
+.art-ink-soft {
+  stroke: rgba(38, 48, 62, .22);
+  stroke-width: 1.2;
+}
+
+/* Hairline filigree — the finest lines (tree-rings, arcs, contours). */
+.art-hair {
+  stroke: rgba(38, 48, 62, .22);
+  stroke-width: 0.6;
+}
+
+.art-blue, .art-gold {
+  stroke-width: 1.2;
+  stroke-opacity: .55;
+}
+
+.art-blue { stroke: #5a82be; }
+.art-gold { stroke: #b28945; }
+
+.art-fill-ink {
+  fill: rgba(38, 48, 62, .42);
+  stroke: none;
+}
+
+/* Stipple dots for organic growth. */
+.art-dot {
+  fill: rgba(38, 48, 62, .22);
+  stroke: none;
+}</style>
+  <path class="art-hair" d="M805 0C805 169 738 214 773 379S877 548 822 705S766 861 815 1036S877 1269 817 1436S805 1686 805 1800"/>
+  <!-- The two observed diagonal cells and an unobserved, informative cell. -->
+  <g transform="translate(803 300)">
+    <rect class="art-ink-soft" x="-77" y="-77" width="154" height="154" rx="5"/>
+    <path class="art-ink-soft" d="M0 -77V77M-77 0H77"/>
+    <circle class="art-dot" cx="-38" cy="-38" r="6"/><circle class="art-dot" cx="38" cy="38" r="6"/>
+    <circle class="art-blue" cx="38" cy="-38" r="20"/>
+  </g>
+  <!-- Independent and partially shared majority errors. -->
+  <g transform="translate(805 907)">
+    <path class="art-ink-soft" d="M-107 -80V70H114M-103 6H114" />
+    <path class="art-blue" d="M-102 -55Q-46 60 108 68"/>
+    <path class="art-gold" stroke-dasharray="7 6" d="M-102 -55Q-45 12 108 10"/>
+  </g>
+  <!-- A corrected premise has two children. One grandchild retains independent support. -->
+  <g transform="translate(804 1490)">
+    <path class="art-ink-soft" d="M-97 0L-6 -54H84M-97 0L-6 55M67 -105L91 -60"/>
+    <g class="art-blue"><circle cx="-100" r="9"/><circle cx="-6" cy="-54" r="9"/><circle cx="-6" cy="55" r="9"/></g>
+    <circle class="art-ink-soft" cx="67" cy="-105" r="7"/><circle class="art-gold" cx="92" cy="-54" r="10"/>
+  </g>
+</svg>

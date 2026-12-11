@@ -7,6 +7,13 @@
     <language>en</language>
     <atom:link href="https://j-stoerk.github.io/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>What Can a Model Do With Another Minute?</title>
+      <link>https://j-stoerk.github.io/post-another-minute.html</link>
+      <guid isPermaLink="true">https://j-stoerk.github.io/post-another-minute.html</guid>
+      <pubDate>Sun, 06 Dec 2026 08:00:00 +0100</pubDate>
+      <description>A coin-flip puzzle leads to six tests of what scales in an AI model, from keeping rival explanations alive to revising a conclusion when new evidence arrives.</description>
+    </item>
+    <item>
       <title>Who cooked the books?</title>
       <link>https://j-stoerk.github.io/post-who-cooked-the-books.html</link>
       <guid isPermaLink="true">https://j-stoerk.github.io/post-who-cooked-the-books.html</guid>

@@ -172,7 +172,7 @@ const PAGES = {
   'index.html': {
     nav: null, home: true, extraScripts: ['cite.js', 'experiences.js', 'bio-popovers.js', 'comment-identity.js', 'contact.js', 'contact-landscape.js', 'code-sessions.js'],
     extraStyles: ['contact-landscape.css', 'code-sessions.css'],
-    footerExtra: null, lastmod: '2026-12-01', priority: '1.0',
+    footerExtra: null, lastmod: '2026-12-12', priority: '1.0',
   },
   'cv.html': {
     nav: 'cv', extraScripts: [],
@@ -182,7 +182,7 @@ const PAGES = {
   'blog.html': {
     nav: 'blog', extraScripts: ['blog-view.js'],
     footerExtra: null,
-    lastmod: '2026-11-12', priority: '0.8',
+    lastmod: '2026-12-12', priority: '0.8',
   },
   /* Served by GitHub Pages for any missing URL; noindex, not in sitemap. */
   'publications.html': {
@@ -217,7 +217,7 @@ const archiveCount = Math.ceil(posts.length / ARCHIVE_SIZE);
 const archiveFile = page => page === 1 ? 'blog-archive.html' : `blog-archive-${page}.html`;
 for (let page = 1; page <= archiveCount; page++) {
   PAGES[archiveFile(page)] = { nav: 'blog', source: 'blog.html', archivePage: page,
-    extraScripts: ['blog-view.js'], footerExtra: null, lastmod: '2026-11-12', priority: '0.6' };
+    extraScripts: ['blog-view.js'], footerExtra: null, lastmod: '2026-12-12', priority: '0.6' };
 }
 for (const file of ['publications.html', 'code.html', 'search.html', 'experience.html', 'contact.html']) shareCards[file] = { ...shareCards['index.html'] };
 for (let page = 1; page <= archiveCount; page++) shareCards[archiveFile(page)] = { ...shareCards['blog.html'] };
