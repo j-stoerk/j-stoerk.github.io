@@ -31,6 +31,20 @@ function ver(file) {
   return file + '?v=' + crypto.createHash('md5').update(text).digest('hex').slice(0, 8);
 }
 
+// The JSON is served at the same path for every version query. Let an otherwise
+// unchanged page use its existing URL and HTTP cache lifetime. New and edited
+// pages get the current content hash, without rewriting every page in the site.
+function writePage(file, html) {
+  const target = path.join(ROOT, file);
+  if (fs.existsSync(target)) {
+    const previous = fs.readFileSync(target, 'utf8').replace(/\r\n/g, '\n');
+    const indexVersion = /data-search-index="search-index\.json\?v=[a-f0-9]{8}"/;
+    const previousVersion = previous.match(indexVersion);
+    if (previousVersion && html.replace(indexVersion, previousVersion[0]) === previous) return;
+  }
+  fs.writeFileSync(target, html);
+}
+
 const posts = JSON.parse(fs.readFileSync(path.join(SRC, 'posts.json'), 'utf8'))
   .sort((a, b) => (a.iso < b.iso ? 1 : -1));
 const shareCards = require('./share/cards')(posts);
@@ -539,7 +553,7 @@ for (const [file, cfg] of Object.entries(PAGES)) {
     (_, page, hash = '') => `href="${page}?nav=${NAV_VERSION}${hash}"`);
   if (/<!--#/.test(html)) throw new Error(`${file}: unresolved marker`);
   html = shareMetadata(html, file);
-  fs.writeFileSync(path.join(ROOT, file), html);
+  writePage(file, html);
   console.log('built', file);
 }
 
