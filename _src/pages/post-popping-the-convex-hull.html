@@ -195,7 +195,9 @@
         <h2>What has changed in the last few months?</h2>
         <p>In the same batch of papers, OpenAI published results on the abc conjecture and Schanuel’s conjecture. One consequence of the latter is that \(\pi+e\) is transcendental. I’m still getting used to the idea of mentioning this in passing. <sup class="cite">[<a href="#ref-2">2</a>, <a href="#ref-12">12</a>]</sup></p>
 
-        <p>My guess is that there’s been considerably less of a jump in raw model intelligence (perplexity) than you’d infer from the list of problems solved.</p>
+        <p>My guess is that there’s been considerably less of a jump in raw model intelligence than you’d infer from the list of problems solved.</p>
+
+        <p>(Low perplexity ≈ knowledge. Knowledge ≠ intelligence. For intelligence, I’d measure how fast perplexity drops in a <em>new</em> world, per unit of experience, given your priors (the knowledge you started with). <em>Someone please benchmark this.</em>)</p>
 
         <figure class="hull-loss" id="base-model-log-perplexity">
           <strong>Base model log-perplexity</strong>
@@ -285,7 +287,7 @@
               <text x="483" y="337" text-anchor="end" fill="var(--color-warn)">Internal model</text>
             </g>
           </svg>
-          <figcaption>Lower log-perplexity means better next-token predictions on the same held-out sample of OpenAI’s code. The square marks an unreleased model. The shaded band is where Jakub Pachocki expects another jump in capabilities. Redrawn from his <a href="https://openai.com/index/perplexity-and-intelligence/#base-model-log-perplexity">Perplexity and Intelligence</a> (22 November 2026).</figcaption>
+          <figcaption>Lower log-perplexity means better next-token predictions on the same held-out sample of OpenAI’s code. A compression score in the spirit of the <a href="https://hutter1.net/prize/hrules.htm">Hutter Prize</a> should also count the size of the decoder, including the model weights. The square marks an unreleased model. The shaded band is where Jakub Pachocki expects another jump in capabilities. Redrawn from his <a href="https://openai.com/index/perplexity-and-intelligence/#base-model-log-perplexity">Perplexity and Intelligence</a> (22 November 2026).</figcaption>
         </figure>
 
         <p>The software around the model might simply have gotten a lot better at making use of feedback from Lean. Once you’ve formalised a problem, you have a very convenient reward signal for reinforcement learning. You can try <em>a hell of a lot</em> of proofs without having to find a mathematician willing to read them.</p>

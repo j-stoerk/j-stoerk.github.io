@@ -24,6 +24,8 @@ class NarrationTests(unittest.TestCase):
         self.assertEqual(parser.paragraphs,['Article text.'])
     def test_local_demo_url_does_not_leave_a_broken_sentence(self):
         self.assertEqual(clean('Open http://127.0.0.1:8000. Node.js is unnecessary.'),'Open the local demo address. Node.js is unnecessary.')
+    def test_comparison_symbols_are_spoken(self):
+        self.assertEqual(clean('A ≈ B. B ≠ C.'), 'A approximately B. B does not equal C.')
     def test_all_current_posts_have_title_and_substantive_text(self):
         for post in extract_posts():
             self.assertGreater(len(post['paragraphs']),3,post['page'])

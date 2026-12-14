@@ -82,7 +82,7 @@ def clean(value):
     replacements = {'λ':'lambda','Σ':'sigma','Δ':'delta','τ':'tau','ν':'nu','β':'beta',
                     'θ':'theta','ε':'epsilon','φ':'phi','Π':'pi','ρ':'rho',
                     '→':' leads to ','↗':'','±':' plus or minus ','≈':' approximately ',
-                    '≤':' less than or equal to ','≥':' greater than or equal to ',
+                    '≤':' less than or equal to ','≥':' greater than or equal to ','≠':' does not equal ',
                     '×':' times ','−':' minus ','²':' squared ','³':' cubed ',
                     '·':' ', 'µm':' micrometres ', 'μm':' micrometres ',
                     'kWh':' kilowatt hours ', 'kW':' kilowatts ',
