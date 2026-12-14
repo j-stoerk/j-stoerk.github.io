@@ -46,7 +46,7 @@
   <link rel="stylesheet" href="styles.css?v=5ec78520">
   <link rel="stylesheet" href="experiences.css?v=488ecf3d">
   <link rel="stylesheet" href="katex/katex.min.css">
-  <link rel="stylesheet" href="convex-hull.css?v=b2ba83ba">
+  <link rel="stylesheet" href="convex-hull.css?v=3ca03be1">
 </head>
 <body class="ambient-page">
   <a draggable="false" href="#main" class="skip-link">Skip to main content</a>
@@ -128,18 +128,7 @@
         <p class="post-meta"><time datetime="2026-12-13">13 December 2026</time> · AI &amp; mathematics · <span class="quantity">10&#160;min</span> read</p>
         <h1>Popping the Convex Hull?</h1>
       </header>
-<section class="post-listen" aria-label="Listen to this article">
-    <div class="outline-action listen-bar" data-listen-bar role="group" aria-label="Article narration controls" hidden>
-      <button draggable="false" class="listen-button" type="button" data-listen aria-controls="article-narration" aria-pressed="false"><svg class="listen-play-icon" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m6 3 11 7-11 7V3Z"/></svg><svg class="listen-pause-icon" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M5 3h3v14H5zm7 0h3v14h-3z"/></svg><span data-listen-label>Listen</span><small class="listen-duration" data-listen-duration>15 min</small></button>
-      <div class="listen-transport" data-listen-transport hidden><span class="listen-time" data-listen-time aria-hidden="true">0:00 / 14:25</span><input type="range" class="listen-seek" min="0" max="866" value="0" step="1" data-listen-seek aria-label="Seek through article narration" disabled></div>
-      <button draggable="false" class="listen-mute" type="button" data-listen-mute aria-label="Mute narration" aria-pressed="false" hidden><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h3l4-4v14l-4-4H3z"/><path class="listen-volume-on" d="M13 6q5 4 0 8"/><path class="listen-volume-off" d="m13 8 4 4m0-4-4 4"/></svg></button>
-      <label class="listen-speed" data-listen-speed-control hidden><span class="sr-only">Playback speed</span><select data-listen-speed aria-label="Narration speed"><option value="1">1×</option><option value="1.1">1.1×</option><option value="1.2">1.2×</option><option value="1.3">1.3×</option><option value="1.5">1.5×</option></select></label>
-      <span class="listen-ai-badge" title="AI-generated narration">AI</span>
-    </div>
-    <audio id="article-narration" preload="none" data-narration-src="https://github.com/j-stoerk/j-stoerk.github.io/releases/download/blog-narration/post-popping-the-convex-hull-d4ead6f0333773d6.mp3" data-narration-seconds="865.97" aria-label="AI narration of Popping the Convex Hull?" hidden></audio>
-    <span class="listen-status sr-only" data-listen-status role="status"></span>
-    <noscript><audio controls preload="none" src="https://github.com/j-stoerk/j-stoerk.github.io/releases/download/blog-narration/post-popping-the-convex-hull-d4ead6f0333773d6.mp3" aria-label="AI-generated article narration"></audio></noscript>
-  </section>      <div class="prose">
+      <div class="prose">
         <p>Back in September, Venezuelan mathematician Nestor Guillen did a pretty good job of predicting the LLM proof economy. He wondered what we’d make of it if we woke up one morning and a language model had solved the Riemann hypothesis.&#160;<sup class="cite">[<a draggable="false" href="#ref-1">1</a>&#8288;]</sup></p>
 
         <p>Now, quite a lot has happened in the three months since Guillen’s blog post on 12 September.</p>
@@ -271,9 +260,102 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
         <h2>What has changed in the last few months?</h2>
         <p>In the same batch of papers, OpenAI published results on the abc conjecture and Schanuel’s conjecture. One consequence of the latter is that <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mo>+</mo><mi>e</mi></mrow><annotation encoding="application/x-tex">\pi+e</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">π</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">e</span></span></span></span> is transcendental. I’m still getting used to the idea of mentioning this in passing.&#160;<sup class="cite">[<a draggable="false" href="#ref-2">2</a>&#8288;, <a draggable="false" href="#ref-12">12</a>&#8288;]</sup></p>
 
-        <p>My guess is that there’s been considerably less of a jump in raw model intelligence than you’d infer from the list of problems solved. The software around the model might simply have gotten a lot better at making use of feedback from Lean. Once you’ve formalised a problem, you have a very convenient reward signal for reinforcement learning. You can try a hell of a lot of proofs without having to find a mathematician willing to read them.</p>
+        <p>My guess is that there’s been considerably less of a jump in raw model intelligence (perplexity) than you’d infer from the list of problems solved.</p>
 
-        <p>How many is a hell of a lot? For AlphaProof, Google DeepMind turned roughly a million informal problems into 80 million formal ones. Even a mistranslation can give you a perfectly good training problem. I’d love to know how much of the progress at OpenAI came from better feedback, how much from the model and how much from sheer compute. I can’t tell from the papers.&#160;<sup class="cite">[<a draggable="false" href="#ref-13">13</a>&#8288;, <a draggable="false" href="#ref-14">14</a>&#8288;]</sup></p>
+        <figure class="hull-loss" id="base-model-log-perplexity">
+          <strong>Base model log-perplexity</strong>
+          <svg class="loss-wide" viewBox="0 0 960 420" role="img" aria-labelledby="loss-title loss-desc">
+            <title id="loss-title">OpenAI base models, March 2022 to November 2026</title>
+            <desc id="loss-desc">Log-perplexity fell from 0.986 for GPT-3.5 to 0.888 for GPT-5.2, then to 0.761 for GPT-6.2 Astra. A separate internal model scored 0.732.</desc>
+            <g stroke="var(--color-border)" fill="none">
+              <path d="M47 12H716M47 62H716M47 112H716M47 162H716M47 212H716M47 262H716M47 312H716M47 362H716"/>
+              <path d="M47 12V382H716" stroke="var(--color-text-faint)"/>
+            </g>
+            <g text-anchor="end" fill="var(--color-text-muted)">
+              <text x="38" y="17">1.05</text><text x="38" y="67">1.00</text>
+              <text x="38" y="117">0.95</text><text x="38" y="167">0.90</text>
+              <text x="38" y="217">0.85</text><text x="38" y="267">0.80</text>
+              <text x="38" y="317">0.75</text><text x="38" y="367">0.70</text>
+            </g>
+            <rect x="47" y="362" width="669" height="20" fill="var(--color-primary)" opacity=".09"/>
+            <path d="M47 76H260M47 149H356M47 191H636M47 234H676M47 301H708" stroke="var(--color-primary)" opacity=".48" stroke-dasharray="3 5"/>
+            <g fill="var(--color-text-muted)" font-size="14">
+              <text x="56" y="94">Fluent conversation</text>
+              <text x="56" y="167">Gains from reasoning before answering</text>
+              <text x="56" y="209">Useful coding</text>
+              <text x="56" y="252">Expert in cybersecurity</text>
+              <text x="56" y="319">Millennium Prize problem solved</text>
+              <text x="56" y="378" fill="var(--color-primary)" font-weight="600">?</text>
+            </g>
+            <!-- OpenAI, Perplexity and Intelligence, 22 Nov 2026. x = 240 + 8 per month from January 2022 (mid-month), y = 1062 − 1000 × log-perplexity. -->
+            <g id="loss-observations">
+              <path d="M260 76L356 149L420 153L468 158L540 186L556 160L588 169L620 174L636 191L652 214L676 234L692 279L708 301" stroke="var(--color-primary)" stroke-width="2.6" fill="none"/>
+              <g fill="var(--color-primary)" stroke="var(--color-bg)" stroke-width="1.5">
+                <circle cx="260" cy="76" r="5.6"><title>GPT-3.5 · March 2022 · 0.986</title></circle>
+                <circle cx="356" cy="149" r="5.6"><title>GPT-4 · March 2023 · 0.913</title></circle>
+                <circle cx="420" cy="153" r="5.6"><title>GPT-4 Turbo · November 2023 · 0.909</title></circle>
+                <circle cx="468" cy="158" r="5.6"><title>GPT-4o / o1 · May 2024 · 0.904</title></circle>
+                <circle cx="540" cy="186" r="5.6"><title>GPT-4.5 · February 2025 · 0.876</title></circle>
+                <circle cx="556" cy="160" r="5.6"><title>GPT-4.1 / o3 · April 2025 · 0.902</title></circle>
+                <circle cx="588" cy="169" r="5.6"><title>GPT-5 / 5.1 · August 2025 · 0.893</title></circle>
+                <circle cx="620" cy="174" r="5.6"><title>GPT-5.2 · December 2025 · 0.888</title></circle>
+                <circle cx="636" cy="191" r="5.6"><title>GPT-5.3-Codex / 5.4 · February 2026 · 0.871</title></circle>
+                <circle cx="652" cy="214" r="5.6"><title>GPT-5.5 · April 2026 · 0.848</title></circle>
+                <circle cx="676" cy="234" r="5.6"><title>GPT-5.6 Sol · July 2026 · 0.828</title></circle>
+                <circle cx="692" cy="279" r="5.6"><title>GPT-6 Astra · September 2026 · 0.783</title></circle>
+                <circle cx="708" cy="301" r="5.6"><title>GPT-6.2 Astra · November 2026 · 0.761</title></circle>
+              </g>
+              <rect x="702.5" y="324.5" width="11" height="11" fill="var(--color-warn)"><title>Internal model · November 2026 · 0.732</title></rect>
+              <g fill="var(--color-text-muted)" text-anchor="middle">
+                <text x="240" y="407">2022</text><text x="336" y="407">2023</text>
+                <text x="432" y="407">2024</text><text x="528" y="407">2025</text><text x="624" y="407">2026</text>
+              </g>
+            </g>
+            <path d="M260 68V47M356 141V117M420 161V182M468 150V110M540 194V213M556 152V80
+                     M594 163L679 78H729M626 168L681 113H729M642 185L680 147H729M658 208L685 181H729
+                     M682 228L695 215H729M698 273L716 255H729M714 295L720 289H729M717 330H729"
+                  stroke="var(--color-text-faint)" fill="none"/>
+            <g text-anchor="middle" font-weight="600">
+              <text x="260" y="40">GPT-3.5</text><text x="356" y="110">GPT-4</text>
+              <text x="420" y="202">GPT-4 Turbo</text><text x="468" y="103">GPT-4o / o1</text>
+              <text x="540" y="231">GPT-4.5</text><text x="556" y="73">GPT-4.1 / o3</text>
+            </g>
+            <g font-weight="600">
+              <text x="738" y="83">GPT-5 / 5.1</text><text x="738" y="118">GPT-5.2</text>
+              <text x="738" y="152">GPT-5.3-Codex / 5.4</text><text x="738" y="186">GPT-5.5</text>
+              <text x="738" y="220">GPT-5.6 Sol</text><text x="738" y="260">GPT-6 Astra</text>
+              <text x="738" y="294">GPT-6.2 Astra</text><text x="738" y="335" fill="var(--color-warn)">Internal model</text>
+            </g>
+            <g fill="var(--color-primary)" text-anchor="end">
+              <text x="956" y="83">0.893</text><text x="956" y="118">0.888</text>
+              <text x="956" y="152">0.871</text><text x="956" y="186">0.848</text>
+              <text x="956" y="220">0.828</text><text x="956" y="260">0.783</text>
+              <text x="956" y="294">0.761</text><text x="956" y="335" fill="var(--color-warn)">0.732</text>
+            </g>
+          </svg>
+          <svg class="loss-narrow" viewBox="174 26 560 398" role="img" aria-label="Base model log-perplexity fell from 0.986 in March 2022 to 0.761 in November 2026. The unreleased model scored 0.732.">
+            <path d="M234 62H719M234 162H719M234 262H719M234 362H719" stroke="var(--color-border)"/>
+            <rect x="234" y="362" width="485" height="20" fill="var(--color-primary)" opacity=".09"/>
+            <g fill="var(--color-text-muted)" text-anchor="end">
+              <text x="223" y="69">1.0</text><text x="223" y="169">0.9</text>
+              <text x="223" y="269">0.8</text><text x="223" y="369">0.7</text>
+            </g>
+            <use href="#loss-observations"></use>
+            <g font-weight="600">
+              <text x="260" y="55">GPT-3.5</text><text x="345" y="125">GPT-4</text>
+              <text x="550" y="130">GPT-5.2</text>
+              <path d="M620 139V164M499 234H664M499 301H695M499 330H690" stroke="var(--color-text-faint)" stroke-dasharray="4 5"/>
+              <text x="483" y="241" text-anchor="end">GPT-5.6 Sol</text>
+              <text x="483" y="306" text-anchor="end">GPT-6.2 Astra</text>
+              <text x="483" y="337" text-anchor="end" fill="var(--color-warn)">Internal model</text>
+            </g>
+          </svg>
+          <figcaption>Lower log-perplexity means better next-token predictions on the same held-out sample of OpenAI’s code. The square marks an unreleased model. The shaded band is where Jakub Pachocki expects another jump in capabilities. Redrawn from his <a draggable="false" href="https://openai.com/index/perplexity-and-intelligence/#base-model-log-perplexity">Perplexity and Intelligence</a> (22 November 2026).</figcaption>
+        </figure>
+
+        <p>The software around the model might simply have gotten a lot better at making use of feedback from Lean. Once you’ve formalised a problem, you have a very convenient reward signal for reinforcement learning. You can try <em>a hell of a lot</em> of proofs without having to find a mathematician willing to read them.</p>
+
+        <p>For AlphaProof, Google DeepMind turned roughly a million informal problems into 80 million formal ones. Even a mistranslation can give you a perfectly good training problem. I’d love to know how much of the progress at OpenAI came from better feedback, how much from the model and how much from sheer compute. I can’t tell from the papers.&#160;<sup class="cite">[<a draggable="false" href="#ref-13">13</a>&#8288;, <a draggable="false" href="#ref-14">14</a>&#8288;]</sup></p>
 
         <p>As recently as 6 October, Elliot Glazer, one of the creators of FrontierMath, still considered theory building an unsolved problem. Jared Duker Lichtman thought the tensor papers might qualify. He agreed that the missing reference to Bryant and Tupper weakened the case for novelty.&#160;<sup class="cite">[<a draggable="false" href="#ref-15">15</a>&#8288;]</sup></p>
 
@@ -408,7 +490,7 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
   <script defer src="interactions.js?v=65fdfd93"></script>
   <script defer src="cursor.js?v=836db8cc"></script>
   <script defer src="portal-transitions.js?v=d4060e4b"></script>
-  <script defer src="search.js?v=38d6c5d6" data-search-index="search-index.json?v=9cff3ff7"></script>
+  <script defer src="search.js?v=38d6c5d6" data-search-index="search-index.json?v=ca385c75"></script>
   <script defer src="blog.js?v=a24a5a3c"></script>
   <script defer src="references.js?v=e51071fb"></script>
   <script defer src="listen.js?v=8438113f"></script>
