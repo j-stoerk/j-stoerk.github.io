@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1800" viewBox="0 0 1000 1800" fill="none"><style>.art-ink,
+.art-ink-soft,
+.art-hair,
+.art-blue,
+.art-gold {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.art-ink {
+  stroke: rgba(38, 48, 62, .42);
+  stroke-width: 1.6;
+}
+
+.art-ink-soft {
+  stroke: rgba(38, 48, 62, .22);
+  stroke-width: 1.2;
+}
+
+/* Hairline filigree — the finest lines (tree-rings, arcs, contours). */
+.art-hair {
+  stroke: rgba(38, 48, 62, .22);
+  stroke-width: 0.6;
+}
+
+.art-blue, .art-gold {
+  stroke-width: 1.2;
+  stroke-opacity: .55;
+}
+
+.art-blue { stroke: #5a82be; }
+.art-gold { stroke: #b28945; }
+
+.art-fill-ink {
+  fill: rgba(38, 48, 62, .42);
+  stroke: none;
+}
+
+/* Stipple dots for organic growth. */
+.art-dot {
+  fill: rgba(38, 48, 62, .22);
+  stroke: none;
+}</style>
+  <path class="art-hair" d="M805 0C805 165 765 170 787 311S940 524 835 681S731 824 808 929S899 1165 793 1341S805 1618 805 1800"/>
+  <g transform="translate(793 302)">
+    <path class="art-blue" d="M-89 -10L-45 -83L52 -64L97 12L27 87L-66 63Z"/>
+    <path class="art-ink-soft" d="M-89 -10L-7 -26L-45 -83M-7 -26L52 -64M-7 -26L-30 41L-66 63M-30 41L27 87M-30 41L56 22L97 12M-7 -26L56 22L52 -64"/>
+    <g class="art-dot"><circle cx="-89" cy="-10" r="4"/><circle cx="-45" cy="-83" r="4"/><circle cx="52" cy="-64" r="4"/><circle cx="97" cy="12" r="4"/><circle cx="27" cy="87" r="4"/><circle cx="-66" cy="63" r="4"/><circle cx="-7" cy="-26" r="4"/><circle cx="-30" cy="41" r="4"/><circle cx="56" cy="22" r="4"/></g>
+  </g>
+  <g transform="translate(803 896)">
+    <path class="art-blue" d="M-95 55H95L0 -110Z"/>
+    <path class="art-gold" d="M-95 55L0 0L95 55M0 0V-110"/>
+    <g class="art-dot"><circle cx="-95" cy="55" r="5"/><circle cx="95" cy="55" r="5"/><circle cy="-110" r="5"/></g>
+    <circle class="art-ink" r="9"/>
+  </g>
+  <g transform="translate(804 1506)">
+    <path class="art-ink-soft" d="M-69 -122V107M69 -122V107M-100 87H106"/>
+    <path class="art-blue" d="M0 -120V107"/>
+    <path class="art-gold" d="M-66 -80C-19 -80 -36 -52 0 -52S10 -13 53 -13S97 38 60 38H0"/>
+    <g class="art-dot"><circle cy="-86" r="5"/><circle cy="-52" r="5"/><circle cy="3" r="5"/><circle cy="38" r="5"/><circle cy="63" r="5"/></g>
+  </g>
+</svg>

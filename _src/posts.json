@@ -1,5 +1,21 @@
 [
   {
+    "file": "post-popping-the-convex-hull.html",
+    "title": "Popping the Convex Hull",
+    "iso": "2026-12-13",
+    "display": "13 December 2026",
+    "category": "AI & mathematics",
+    "minutes": 8,
+    "summary": "Can a language model invent a mathematical theory? A triangle turns up in a proof about primes, and two mathematicians recognise it.",
+    "feedDescription": "Three ways to measure a triangle lead from a missing citation to a question about how much mathematics a language model can invent.",
+    "rfc822": "Sun, 13 Dec 2026 18:00:00 +0100",
+    "lastmod": "2026-12-14",
+    "math": true,
+    "trail": "learning",
+    "styles": ["convex-hull.css"],
+    "scripts": ["convex-hull.js"]
+  },
+  {
     "file": "post-another-minute.html",
     "title": "What Can a Model Do With Another Minute?",
     "iso": "2026-12-06",

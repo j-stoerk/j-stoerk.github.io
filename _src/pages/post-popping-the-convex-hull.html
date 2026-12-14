@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Popping the Convex Hull · Julius Störk</title>
+  <meta name="description" content="Can a language model invent a mathematical theory? A triangle turns up in a proof about primes, and two mathematicians recognise it." />
+  <link rel="canonical" href="https://j-stoerk.github.io/post-popping-the-convex-hull.html" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="alternate" type="application/rss+xml" title="Julius Störk · Research notes" href="feed.xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Julius Störk" />
+  <meta property="og:title" content="Popping the Convex Hull" />
+  <meta property="og:description" content="Can a language model invent a mathematical theory? A triangle turns up in a proof about primes, and two mathematicians recognise it." />
+  <meta property="og:url" content="https://j-stoerk.github.io/post-popping-the-convex-hull.html" />
+  <meta property="article:published_time" content="2026-12-13" />
+  <meta property="article:modified_time" content="2026-12-14" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Popping the Convex Hull","datePublished":"2026-12-13","dateModified":"2026-12-14","url":"https://j-stoerk.github.io/post-popping-the-convex-hull.html","author":{"@type":"Person","name":"Julius Störk","url":"https://j-stoerk.github.io/"}}</script>
+  <!--#HEAD_ASSETS-->
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <!--#TOPBAR-->
+  <main id="main" class="content">
+    <!--#POST_BACKGROUND-->
+    <a class="back-link" href="blog.html">All posts</a>
+    <article class="post" id="popping-the-convex-hull">
+      <div class="post-cover media-cover"><div class="media">
+        <svg xmlns="http://www.w3.org/2000/svg" class="cover-art" viewBox="0 0 1200 675" role="img" aria-label="A steel needle punctures an iridescent soap bubble. A triangular mesh glints through the film as droplets escape.">
+          <defs>
+            <linearGradient id="hull-paper" x2="1" y2="1">
+              <stop stop-color="#e6eef4"/><stop offset=".58" stop-color="#eff0ec"/><stop offset="1" stop-color="#eee6d6"/>
+            </linearGradient>
+            <pattern id="hull-grid" width="48" height="48" patternUnits="userSpaceOnUse">
+              <path d="M48 0H0V48" fill="none" stroke="#718a9f" stroke-opacity=".14"/>
+            </pattern>
+            <radialGradient id="hull-glass" cx=".49" cy=".47" r=".535">
+              <stop stop-color="#f8faf5" stop-opacity=".18"/><stop offset=".52" stop-color="#c5e1e4" stop-opacity=".28"/>
+              <stop offset=".74" stop-color="#bbd6e5" stop-opacity=".53"/><stop offset=".85" stop-color="#94b7d4" stop-opacity=".42"/>
+              <stop offset=".94" stop-color="#e0e0ec" stop-opacity=".83"/><stop offset=".98" stop-color="#c1d9e3"/><stop offset="1" stop-color="#6295b5"/>
+            </radialGradient>
+            <linearGradient id="hull-spectrum" x1=".12" y1=".2" x2=".89" y2=".84">
+              <stop stop-color="#608ebc"/><stop offset=".19" stop-color="#79c4ca"/><stop offset=".41" stop-color="#dcb26c"/>
+              <stop offset=".64" stop-color="#cf8b9b"/><stop offset=".79" stop-color="#948ac2"/><stop offset="1" stop-color="#4c94bc"/>
+            </linearGradient>
+            <linearGradient id="hull-ribbon" x1=".05" y1=".8" x2=".9" y2=".2">
+              <stop stop-color="#489abd"/><stop offset=".22" stop-color="#83d5cd"/><stop offset=".44" stop-color="#fff5c3"/>
+              <stop offset=".64" stop-color="#edb7ab"/><stop offset=".85" stop-color="#a79ecf"/><stop offset="1" stop-color="#83bed1"/>
+            </linearGradient>
+            <linearGradient id="hull-surface" x1=".38" x2=".65" y1="0" y2="1">
+              <stop stop-color="#fff" stop-opacity=".75"/><stop offset=".38" stop-color="#ecf8ff" stop-opacity=".08"/>
+              <stop offset=".7" stop-color="#97b1bf" stop-opacity=".04"/><stop offset="1" stop-color="#7c91bf" stop-opacity=".7"/>
+            </linearGradient>
+            <radialGradient id="hull-shadow">
+              <stop stop-color="#667d93" stop-opacity=".21"/><stop offset="1" stop-color="#71889b" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="hull-steel" x1="0" y1="0" x2="0" y2="1">
+              <stop stop-color="#384956"/><stop offset=".18" stop-color="#94a9b7"/><stop offset=".34" stop-color="#f9fcff"/>
+              <stop offset=".48" stop-color="#c3cfd6"/><stop offset=".56" stop-color="#6e8698"/><stop offset=".84" stop-color="#30495d"/><stop offset="1" stop-color="#90a5b1"/>
+            </linearGradient>
+            <radialGradient id="hull-drop" cx=".32" cy=".23" r=".81">
+              <stop stop-color="white"/><stop offset=".32" stop-color="#a1c9de"/><stop offset=".66" stop-color="#dce8df"/>
+              <stop offset=".85" stop-color="#e3b2a1"/><stop offset="1" stop-color="#5a84ab"/>
+            </radialGradient>
+            <clipPath id="hull-film">
+              <path d="M696 180A268 268 0 1 0 743 300Q736 311 724 300Q718 287 704 287Q675 284 677 260Q678 250 667 243Q689 235 683 215Q680 205 696 180Z"/>
+            </clipPath>
+          </defs>
+          <rect width="1200" height="675" fill="url(#hull-paper)"/>
+          <rect width="1200" height="675" fill="url(#hull-grid)"/>
+          <g stroke="#8098a7" stroke-width="1.5" opacity=".55">
+            <path d="M112 120h16m-8-8v16m960 416h16m-8-8v16M112 552h16m-8-8v16"/>
+          </g>
+          <ellipse cx="469" cy="620" rx="232" ry="19" fill="url(#hull-shadow)"/>
+          <g clip-path="url(#hull-film)">
+            <rect x="206" y="63" width="543" height="544" fill="url(#hull-glass)"/>
+            <rect x="206" y="63" width="543" height="544" fill="url(#hull-surface)"/>
+            <g fill="none" stroke="#457999" stroke-linejoin="round">
+              <path d="M255 248L364 146L526 124L650 213L695 373L562 521L401 563L271 465L255 248Z" stroke-width="1.9" opacity=".55"/>
+              <path d="M255 248L437 252L526 124L552 357L650 213M437 252L364 146M437 252L552 357L695 373M437 252L356 412L401 563M271 465L356 412L255 248M356 412L552 357L562 521Z" stroke-width="1.4" opacity=".42"/>
+              <path d="M364 146L290 325L401 563M290 325L500 445L695 373M500 445L562 521M500 445L592 263L526 124M592 263L290 325M592 263L650 213" stroke-width="1.2" stroke-dasharray="4 6" opacity=".32"/>
+            </g>
+            <path d="M255 248L437 252L356 412Z" fill="#699ebc" opacity=".11"/>
+            <path d="M552 357L356 412L562 521Z" fill="#7295b9" opacity=".095"/>
+            <path d="M437 252L552 357L526 124Z" fill="#fffcf3" opacity=".3"/>
+            <g fill="#4a7996" stroke="#eef8f8" stroke-width="2">
+              <circle cx="255" cy="248" r="5"/><circle cx="364" cy="146" r="5"/><circle cx="526" cy="124" r="5"/>
+              <circle cx="650" cy="213" r="5"/><circle cx="695" cy="373" r="5"/><circle cx="562" cy="521" r="5"/>
+              <circle cx="401" cy="563" r="5"/><circle cx="271" cy="465" r="5"/><circle cx="437" cy="252" r="6"/>
+              <circle cx="356" cy="412" r="6"/><circle cx="552" cy="357" r="6"/>
+            </g>
+            <path d="M211 318C224 91 482 -8 660 154C459 36 286 164 211 318Z" fill="url(#hull-ribbon)" opacity=".8"/>
+            <path d="M220 380C224 260 296 120 490 82C346 92 250 210 220 380Z" fill="white" opacity=".83"/>
+            <path d="M227 444C281 602 518 683 671 527C597 577 542 551 475 553C331 559 279 512 227 444Z" fill="url(#hull-ribbon)" opacity=".71"/>
+            <path d="M227 408C243 512 370 556 493 549C639 541 716 463 745 306C731 505 617 580 485 577C375 576 254 523 227 408Z" fill="url(#hull-ribbon)" opacity=".85"/>
+            <path d="M248 481C325 581 460 637 622 544C435 610 344 556 248 481Z" fill="#fffdf3" opacity=".58"/>
+            <path d="M498 597C599 577 611 534 640 506C688 460 714 405 720 315C757 457 650 588 498 597Z" fill="url(#hull-ribbon)" opacity=".87"/>
+            <g fill="none" stroke="#fff" stroke-linecap="round">
+              <path d="M256 302C270 221 333 161 388 138" stroke-width="20" opacity=".87"/>
+              <path d="M276 312C292 239 347 190 400 164" stroke-width="4" opacity=".76"/>
+              <path d="M431 119Q455 113 483 114" stroke-width="10" opacity=".9"/>
+              <path d="M610 542Q665 512 689 461" stroke-width="10" opacity=".79"/>
+              <path d="M264 497A261 261 0 0 0 725 404" stroke-width="3.5" opacity=".85"/>
+            </g>
+          </g>
+          <g stroke-linecap="round" fill="none">
+            <path d="M696 180A268 268 0 1 0 743 300" stroke="url(#hull-spectrum)" stroke-width="4"/>
+            <path d="M695 180Q679 208 686 221Q690 235 667 243Q678 251 677 260Q675 284 704 287Q718 287 724 300Q736 311 743 300" stroke="url(#hull-spectrum)" stroke-width="5.5"/>
+            <path d="M692 177C674 196 669 210 674 221Q675 229 661 235M669 259C661 295 696 288 705 297Q728 325 741 310" stroke="#fff" stroke-width="4"/>
+            <path d="M717 211Q736 184 731 168M737 264Q764 263 786 282M703 307Q705 332 727 355" stroke="#78a7b6" stroke-width="2.4"/>
+            <path d="M688 192L680 150M655 236L621 217M664 270L633 289M753 287L778 320M702 212L710 194M750 202L766 175" stroke="#b18654" stroke-width="2.6"/>
+          </g>
+          <g transform="translate(689 248) rotate(-19)">
+            <path fill="url(#hull-steel)" stroke="#384c5d" stroke-width="1.7" fill-rule="evenodd" d="M0 0Q92-8 181-9L374-10Q405-10 431-14C464-20 471 20 431 14Q405 10 374 10L181 9Q82 8 0 0ZM387 0C396-6 441-8 446-2C453 9 400 7 387 0Z"/>
+            <path d="M37 0L191-4L376-5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M8 0Q117 4 200 4H376" fill="none" stroke="#273d50" stroke-width="1.6"/>
+          </g>
+          <g fill="url(#hull-drop)" stroke="#648ba4" stroke-width=".9">
+            <circle cx="731" cy="164" r="8"/><circle cx="709" cy="122" r="4"/><circle cx="680" cy="145" r="4"/>
+            <circle cx="770" cy="170" r="6.5"/><circle cx="795" cy="136" r="3.5"/><circle cx="752" cy="248" r="5.5"/>
+            <circle cx="795" cy="289" r="11"/><circle cx="825" cy="305" r="4.3"/><circle cx="864" cy="326" r="3"/>
+            <circle cx="778" cy="321" r="5.5"/><circle cx="724" cy="353" r="7"/><circle cx="806" cy="371" r="4.7"/>
+            <circle cx="635" cy="288" r="5"/><circle cx="624" cy="211" r="3.5"/><circle cx="711" cy="196" r="3.5"/>
+          </g>
+        </svg>
+      </div></div>
+      <header class="post-header">
+        <p class="post-meta"><time datetime="2026-12-13">13 December 2026</time> · AI &amp; mathematics · 8 min read</p>
+        <h1>Popping the Convex Hull</h1>
+      </header>
+      <!--#POST_CONTEXT-->
+      <div class="prose">
+        <p>On 12 September, Nestor Guillen asked what we’d learn about artificial intelligence if we woke up one morning to find that a language model had proved the Riemann hypothesis. He drew a convex hull around the mathematics we already knew and wondered whether the proof might fit inside it. <sup class="cite">[<a href="#ref-1">1</a>]</sup></p>
+
+        <p>OpenAI’s release log for 12 December, exactly three months later, lists a proof of the extended Riemann hypothesis. I opened the companion paper on arithmetic tensor geometry. In the second paragraph of the abstract I ran into Guillen’s convex hull again. They were measuring its perimeter. <sup class="cite">[<a href="#ref-2">2</a>, <a href="#ref-3">3</a>]</sup></p>
+
+        <p>Guillen meant it figuratively. Stretch a rubber band around a few pins on a board. Each pin stands for an idea in the literature. Most of the board inside the band is empty, so there’s plenty of room to discover something extraordinary by combining familiar ideas. What would it take to put a pin outside?</p>
+
+        <p>Take a special case of Guillen’s example. Are there infinitely many primes of the form \(4n+1\)? You could try to construct a new one from any finite list of them. Or you could start adding up their reciprocals.</p>
+
+        <div class="equation">$$\frac{1}{5}+\frac{1}{13}+\frac{1}{17}+\frac{1}{29}+\frac{1}{37}+\cdots$$</div>
+
+        <p>If you can show that the sum grows without bound, you’ve settled the original question. You’ve also given yourself the slightly alarming job of proving something stronger. The advantage, as Euler and later Dirichlet realised, is that you can now bring the machinery of analysis to bear on the primes. Guillen would put that move outside the band. <sup class="cite">[<a href="#ref-1">1</a>]</sup></p>
+
+        <h2>How far apart are three people?</h2>
+        <p>Two people standing a metre apart can agree on the answer. Put a third person at the tip of an equilateral triangle and ask again.</p>
+
+        <p>The person buying a tape measure needs one metre. The person fencing them in needs three. The person laying cable to connect all three can get away with \(\sqrt{3}\) metres by putting a junction in the middle.</p>
+
+        <p>For a fair comparison, divide the fence length by two. A tight loop around two pins goes out and back, so all three rules now give exactly the same answer for <em>every pair</em>. They still disagree about the three people.</p>
+
+        <figure class="hull-demo" id="three-points">
+          <div class="hull-plot">
+            <svg viewBox="0 0 360 292" role="img" aria-labelledby="triangle-title triangle-desc">
+              <title id="triangle-title">Three measures of the same triangle</title>
+              <desc id="triangle-desc">The base is one metre long. The third point moves vertically. A solid blue line traces the convex hull, and dashed ochre lines show the shortest connecting network.</desc>
+              <defs>
+                <pattern id="triangle-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="var(--color-border)" stroke-width=".8"/></pattern>
+              </defs>
+              <rect x="10" y="12" width="340" height="262" rx="8" fill="url(#triangle-grid)"/>
+              <g stroke-linejoin="round" stroke-linecap="round">
+                <path d="M180 31V239" stroke="var(--color-text-faint)" stroke-dasharray="2 5"/>
+                <path id="hull-outline" d="M60 239L180 31.154L300 239Z" stroke="var(--color-primary)" fill="var(--color-primary)" fill-opacity=".06" stroke-width="2.4"/>
+                <path id="hull-tree" d="M60 239L180 169.718L300 239M180 169.718V31.154" stroke="var(--color-warn)" stroke-width="2.8" stroke-dasharray="6 5" fill="none"/>
+                <circle id="hull-junction" cx="180" cy="169.718" r="4.5" fill="var(--color-warn)"/>
+                <path d="M60 254V265M60 260H153M207 260H300M300 254V265" stroke="var(--color-text-muted)"/>
+              </g>
+              <g fill="var(--color-text)" font-size="15" text-anchor="middle">
+                <text x="180" y="265">1 m</text>
+                <circle cx="60" cy="239" r="5"/><circle cx="300" cy="239" r="5"/>
+                <text x="42" y="244">A</text><text x="318" y="244">B</text>
+              </g>
+              <g id="hull-apex" transform="translate(180 31.154)">
+                <circle r="13" fill="var(--color-primary)" opacity=".15"/>
+                <circle r="6" fill="var(--color-primary)"/>
+                <text x="20" y="5" fill="var(--color-primary)" font-size="16" font-weight="600">C</text>
+                <circle r="22" fill="transparent"/>
+              </g>
+            </svg>
+          </div>
+          <div class="hull-values">
+            <dl>
+              <div><dt>Longest side</dt><dd>1.000 m</dd></div>
+              <div><dt>Half-perimeter</dt><dd id="hull-half">1.500 m</dd></div>
+              <div><dt>Shortest network</dt><dd id="hull-length">1.732 m</dd></div>
+              <div><dt>Network / half-perimeter</dt><dd id="hull-ratio">1.155</dd></div>
+            </dl>
+            <div class="hull-control" hidden>
+              <label for="hull-height">Height of C <output id="hull-readout" for="hull-height">0.866 m</output></label>
+              <input id="hull-height" type="range" min="0" max="100" step="1" value="100" aria-valuetext="0.866 metres" />
+              <div class="hull-ends"><span>Flat</span><span>Equilateral</span></div>
+            </div>
+          </div>
+          <figcaption>Move C down to the midpoint of AB. Watch where the cable junction goes when the angle at C reaches 120°.</figcaption>
+        </figure>
+
+        <p>I like the last few centimetres. With C on the line, all three measurements are one metre. Lift C by a centimetre and the half-perimeter grows by about a tenth of a millimetre. The longest side stays put. You can get well outside a convex hull before a tape measure gives you any reason to suspect it.</p>
+
+        <h2>The missing citation</h2>
+        <p>David Bryant and Paul Tupper call a rule for measuring the spread of a whole set of points a <em>diversity</em>. It has to obey a few conditions. For instance, if two groups share a member, the spread of their union can’t exceed the sum of their separate spreads. In 2014 they showed that once you fix the pairwise distances, the diameter and the shortest connecting tree give lower and upper bounds on every such rule. The middle number in the figure is their mean-width example, normalised for the plane. <sup class="cite">[<a href="#ref-4">4</a>]</sup></p>
+
+        <p>On 10 December, Tupper opened a GitHub issue. He recognised the bounds in equation (2.1) of OpenAI’s November paper on Euclidean tensor geometry. He recognised the mean width. He even recognised the letter they’d used for the function. His and Bryant’s names were missing from the bibliography. The December paper credits both of them. <sup class="cite">[<a href="#ref-5">5</a>, <a href="#ref-6">6</a>, <a href="#ref-3">3</a>]</sup></p>
+
+        <p>This rather spoiled my first candidate for an idea outside the hull. It also left a question. What on earth was a measure of the spread of a set of points doing in a paper about multiplying matrices?</p>
+
+        <h2>What it costs to share a bit</h2>
+        <p>Look at what happens to the subscripts when a third input joins a dot product.</p>
+
+        <div class="equation">$$x_1 y_1 + x_2 y_2 \;\longrightarrow\; x_1 w_1 y_1 + x_2 w_2 y_2$$</div>
+
+        <p>Pick a term. One bit tells you whether to use the first or the second entry of every input. Adding \(w\) gives that bit one more place to be. The coefficients on the right form a tiny tensor, a two-by-two-by-two array with a one in two opposite corners and zeros everywhere else.</p>
+
+        <p>Draw the inputs on the plane. In the geometry of the November paper, the price of sharing that bit is precisely the half-perimeter from the figure. Put \(w\) halfway between \(x\) and \(y\) and it joins for free. Move it up to complete the equilateral triangle and the price goes up by half.</p>
+
+        <p>Here’s why anyone would invent a currency this peculiar. Suppose you start with several pairs of inputs sharing indices. At each point you can rearrange and linearly combine the data available there. If you succeed in making a new collection of shared indices, their total price can only have gone down or stayed the same. Price the output and you’ve got a lower bound on what every such construction must start with. <sup class="cite">[<a href="#ref-3">3</a>, <a href="#ref-6">6</a>]</sup></p>
+
+        <p>Matrix multiplication is full of shared indices. In the product \(A_{ik}B_{kj}\), the two factors have to agree on \(k\). A companion paper uses a more elaborate geometry, with three arms meeting at a point, to get a matching lower bound of \(9/4\) for the matrix multiplication exponent. That’s 2.25, still above the 2 you might hope for from counting entries in the output. The November collection also separates VP and VNP, two classes of polynomial families in algebraic complexity. <sup class="cite">[<a href="#ref-7">7</a>]</sup></p>
+
+        <h2>What the prime five can see</h2>
+        <p>The December papers give the geometry a new job. Here’s the smallest example I found helpful, from the extended Riemann hypothesis paper with the prime set to five. <sup class="cite">[<a href="#ref-8">8</a>]</sup></p>
+
+        <div class="equation">$$\begin{pmatrix}1 & 1\\1 & 6\end{pmatrix}
+          \;\longrightarrow\;
+          \begin{pmatrix}1 & 1\\0 & 5\end{pmatrix}
+          \;\longrightarrow\;
+          \begin{pmatrix}1 & 0\\0 & 5\end{pmatrix}$$</div>
+
+        <p>None of the four entries on the left is divisible by five. But reduce each entry modulo five and the rows become identical. You’ve lost a whole dimension. Subtract the first row from the second and then the first column from the second. There’s the five, sitting in the bottom right corner.</p>
+
+        <p>Over the rationals, the matrix has rank two. Modulo five it has rank one. Replace the six with 26 and those two ranks stay exactly the same, although the rows now agree modulo 25 as well. A useful measure ought to notice the extra factor of five.</p>
+
+        <p>The paper’s local measure does. With the two sites a unit apart, the ordinary price is \(\log 2\). At the prime five the two examples get prices \(\log(1+1/5)\) and \(\log(1+1/25)\). I’d happily believe a model could do the row subtraction. Choosing a quantity that keeps track of <em>how nearly</em> two rows coincide, and that still works for arrays with many indices, interests me considerably more.</p>
+
+        <p>Why keep several accounts at once? If a positive integer is divisible by 4, 9 and 25, it must be at least 900. Enough divisibility at the primes forces a lower bound on ordinary size. The tensor version links measurements made at different primes to a geometric measurement over the complex numbers. <sup class="cite">[<a href="#ref-9">9</a>]</sup></p>
+
+        <p>Now imagine trying to beat the triangle’s price by allowing a little error. How little? A discrepancy of \(2^{30}\) is invisible if you check only the last thirty binary digits. In ordinary arithmetic you’re off by more than a billion. The December paper allows both a discrepancy of this kind and a second error that gets small in the ordinary sense. Under its precision and network assumptions, at least one term in the construction still needs, to leading order, one and a half units of wire capacity per shared bit. <sup class="cite">[<a href="#ref-3">3</a>]</sup></p>
+
+        <p>The Riemann hypothesis says that every nontrivial zero of the zeta function has real part one half. In the paper’s argument, a nontrivial zero off that line would produce an excess of primes in a certain weighted count. The authors turn that excess into an upper bound on how much extra information a family of tensors can carry in selected digits. Independently, they construct a family whose digits carry more than that bound permits. The two calculations contradict each other. <sup class="cite">[<a href="#ref-8">8</a>]</sup></p>
+
+        <p>The extended result covers the Dedekind zeta function of every number field. Choosing the rational numbers gives the classical Riemann hypothesis. OpenAI released a formal proof in Lean as well. Levent Alpöge had already announced a different approach with Claude. <sup class="cite">[<a href="#ref-10">10</a>]</sup></p>
+
+        <p>There’s a pleasingly mundane consequence. How many bases should a program try before it trusts a primality test? The composite number 2047, or \(23\times89\), passes Miller’s test at base two. Base three catches it. Under the extended hypothesis, Eric Bach’s bound guarantees a witness for an odd composite \(n\) by \(2(\ln n)^2\). For 2047 you could stop at 116. That’s a ludicrous amount of work for 2047. The appeal is having a stopping rule for an integer you’ve never seen before. <sup class="cite">[<a href="#ref-11">11</a>]</sup></p>
+
+        <h2>Who put the pin there?</h2>
+        <p>The December release also includes manuscripts on the abc conjecture and Schanuel’s conjecture. One consequence of the latter is that even the sum of \(\pi\) and \(e\) is transcendental. Quite a weekend. I’m less sure what the publication dates tell us about improvements in the underlying model. <sup class="cite">[<a href="#ref-2">2</a>, <a href="#ref-12">12</a>]</sup></p>
+
+        <p>Once a statement is written in Lean, a computer can check a proposed proof. That gives you a remarkably obliging training partner. Google DeepMind turned roughly a million informal problems into about 80 million formal ones for AlphaProof. A mistranslation could still be a perfectly good exercise in proving the wrong theorem. OpenAI’s release gives us the finished arguments and formal files. I can’t apportion the credit between a better model, a better search procedure and a better choice of what to work on next. <sup class="cite">[<a href="#ref-13">13</a>, <a href="#ref-14">14</a>]</sup></p>
+
+        <p>In October, FrontierMath co-creator Elliot Glazer still considered theory building an unsolved problem for AI. In December, mathematician Jared Duker Lichtman saw a candidate in the tensor papers. He agreed that the missing citation weakened the claim to novelty, but the range of applications still impressed him. Jake, writing at <em>Sovereign Games</em>, drew the line earlier. Once somebody has invented the right objects, following their consequences is exactly what you’d expect a strong model to do. <sup class="cite">[<a href="#ref-15">15</a>]</sup></p>
+
+        <p>I kept thinking of a story David Bessis tells about one of his favourite inventions, divided Garside categories. After working out the definition, he discovered that essentially the same construction already existed in algebraic K-theory. He still counts it as a high point of his career. I find it hard to begrudge him that. I’d also like to apply the same standard to a machine. <sup class="cite">[<a href="#ref-16">16</a>]</sup></p>
+
+        <p>Besides, whoever gets to pick the coordinates gets to decide what’s inside the hull. Take 0 and 1. Their midpoint is safely inside. Now give each number \(x\) a second coordinate, \(x^2\). The endpoints become \((0,0)\) and \((1,1)\). The old midpoint lands at \((1/2,1/4)\), outside the segment joining them. I’ve just managed to get one half outside the convex hull of zero and one. I doubt there’s a Fields Medal in it.</p>
+
+        <p>I’d sooner look at the next person’s paper. What can they now ask that would have been awkward even to formulate a month ago?</p>
+
+        <p>Huanyi Zhou asks how much you lose if you restrict yourself to products of labels shared in pairs. Give each of three sites the same local dimension budget. How much tensor value can you squeeze out of it? In the equilateral example, measuring everything in units of one three-way shared bit, the best pairwise construction scores one. Allow general tensors and the corresponding capacity is \(2/\sqrt{3}\), about 1.155. <sup class="cite">[<a href="#ref-17">17</a>]</sup></p>
+
+        <p>Go back to <a href="#three-points">the triangle</a>. Divide the length of the shortest cable by half the fence length. There’s Zhou’s number, to three decimal places. Flatten the triangle and the advantage disappears.</p>
+
+        <p>I started out trying to decide whether a machine had invented a new branch of mathematics. I ended up moving a point up and down to see when a restriction on subscripts starts to matter. A month ago I wouldn’t have known enough to ask the question.</p>
+      </div>
+      <section class="post-references" aria-label="References">
+        <h2>References</h2>
+        <ol>
+          <li id="ref-1">Nestor Guillen (12 September 2026). <a href="https://birdsnfrogs.github.io/2026/09/12/Felix_qui_potuit_rerum_cognoscere_causas.html">Happy, those able to know the causes of things.</a></li>
+          <li id="ref-2">OpenAI (12 December 2026). <a href="https://github.com/openai/math/blob/main/history.md#december-12-2026">Release history for the twelve December manuscripts.</a></li>
+          <li id="ref-3">OpenAI. <a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf">Arithmetic tensor geometry</a>, §§1.1–1.2 and Theorem 4.2.</li>
+          <li id="ref-4">David Bryant and Paul F. Tupper (2014). <a href="https://arxiv.org/abs/1312.5408">Diversities and the Geometry of Hypergraphs</a>, Theorem 4 and Example 10.</li>
+          <li id="ref-5">Paul F. Tupper (10 December 2026). <a href="https://github.com/mathcommunity/oai-math-revised/issues/99">Report of the missing references</a> and <a href="https://www.maths.otago.ac.nz/~dbryant/EuclideanTensorSlides.pdf">David Bryant’s slides comparing the two theories.</a></li>
+          <li id="ref-6">OpenAI (24 November 2026). <a href="https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf">Euclidean geometry in the asymptotic spectrum of tensors.</a></li>
+          <li id="ref-7">OpenAI. <a href="https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf">The matrix multiplication exponent is nine fourths</a> and <a href="https://github.com/openai/math/blob/main/history.md#november-24-2026">the November papers on algebraic complexity.</a></li>
+          <li id="ref-8">OpenAI. <a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf">The extended Riemann hypothesis for Dedekind zeta functions</a>, §§1–2, especially the matrix in §2.5.</li>
+          <li id="ref-9">OpenAI. <a href="https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf">Adelic comparison for tensors and Hodge filtrations.</a></li>
+          <li id="ref-10">OpenAI. <a href="https://github.com/openai/math/blob/main/lean/docs/384.md">Scope of the Lean formalisation of the extended Riemann hypothesis.</a> Levent Alpöge (7 December 2026). <a href="https://x.com/__alpoge__/status/2130080183470411888">Earlier announcement.</a></li>
+          <li id="ref-11">Gary L. Miller (1975). <a href="https://www.cs.cmu.edu/~glmiller/Publications/Papers/Mi75.pdf">Riemann’s Hypothesis and Tests for Primality.</a> Eric Bach (1990). <a href="https://doi.org/10.1090/S0025-5718-1990-1023756-8">Explicit bounds for primality testing and related problems.</a></li>
+          <li id="ref-12">OpenAI. <a href="https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf">Schanuel’s conjecture</a> and <a href="https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf">The abc conjecture.</a></li>
+          <li id="ref-13">AlphaProof team (2025). <a href="https://www.nature.com/articles/s41586-025-09833-y">Olympiad-level formal mathematical reasoning with reinforcement learning.</a></li>
+          <li id="ref-14">OpenAI. <a href="https://github.com/openai/math#how-the-results-were-produced">How the results were produced.</a></li>
+          <li id="ref-15">Jake, <em>Sovereign Games</em>. <a href="https://substack.com/@oudlys/note/c-411581656">On Mathematical Invention, Discovery, and Convex Hulls.</a> <a href="https://x.com/ElliotGlazer/status/2107649584420008070">Elliot Glazer on theory building</a> and <a href="https://x.com/jdlichtman/status/2128003442237214851">Jared Duker Lichtman on attribution.</a></li>
+          <li id="ref-16">David Bessis. <a href="https://davidbessis.substack.com/p/the-fall-of-the-theorem-economy">The fall of the theorem economy.</a></li>
+          <li id="ref-17">Huanyi Zhou (7 December 2026). <a href="https://arxiv.org/pdf/2611.38525v3#page=9">Asymptotic Spectral Geometry and the Complexity of Tensors</a>, Theorem 1.4 and the equilateral example on p. 9.</li>
+        </ol>
+      </section>
+    </article>
+    <nav class="post-pager" aria-label="More posts"><a href="post-another-minute.html"><span class="eyebrow">Previous post</span><span class="post-pager-title">What Can a Model Do With Another Minute?</span></a></nav>
+  </main>
+  <!--#FOOTER-->
+  <!--#SCRIPTS-->
+</body>
+</html>

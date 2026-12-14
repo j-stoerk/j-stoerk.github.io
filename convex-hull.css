@@ -1,0 +1,66 @@
+#popping-the-convex-hull .equation {
+  max-width: none;
+  padding-inline: var(--space-2);
+  font-size: clamp(.8rem, 4.05vw, var(--text-lg));
+}
+figure.hull-demo {
+  margin: var(--space-6) 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(17rem, 1fr);
+  gap: var(--space-3) var(--space-6);
+  align-items: center;
+  border-block: 1px solid var(--color-border);
+  padding: var(--space-4) 0;
+}
+.hull-plot svg {
+  display: block;
+  width: 100%;
+  max-width: 24rem;
+  margin: auto;
+  user-select: none;
+}
+#hull-apex {
+  touch-action: none;
+  cursor: ns-resize;
+}
+.hull-values {
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+.hull-values dl > div,
+.hull-control label,
+.hull-ends {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+.hull-values dl > div {
+  padding-block: .4rem;
+  border-bottom: 1px solid var(--color-divider);
+}
+.hull-values dd { font-weight: 600; }
+.hull-values dl > div:nth-child(2) { color: var(--color-primary); }
+.hull-values dl > div:nth-child(3) { color: var(--color-warn); }
+.hull-control { margin-top: var(--space-4); }
+.hull-control input {
+  display: block;
+  width: 100%;
+  height: 2rem;
+  cursor: pointer;
+  accent-color: var(--color-primary);
+}
+.hull-ends {
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+.hull-demo figcaption {
+  grid-column: 1 / -1;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  line-height: 1.55;
+}
+@media (max-width: 44rem) {
+  figure.hull-demo { grid-template-columns: minmax(0, 1fr); }
+  .hull-plot svg { max-width: 19rem; }
+}
