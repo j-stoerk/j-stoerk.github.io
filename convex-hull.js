@@ -31,6 +31,8 @@
   }
 
   slider.addEventListener('input', draw);
+  // Mobile browsers can start scrolling mid-drag on an SVG group.
+  apex.addEventListener('touchstart', event => event.preventDefault(), { passive: false });
   apex.addEventListener('pointerdown', event => {
     if (!event.isPrimary || event.button !== 0) return;
     apex.setPointerCapture(event.pointerId);
