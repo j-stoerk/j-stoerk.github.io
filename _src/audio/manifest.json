@@ -179,6 +179,15 @@
     "url": "https://github.com/j-stoerk/j-stoerk.github.io/releases/download/blog-narration/post-physiology-9b-ebe2bf6ad7ec5e24.mp3",
     "voice": "af_heart"
   },
+  "post-popping-the-convex-hull.html": {
+    "bytes": 5714609,
+    "engine": "Kokoro-82M v1.0",
+    "file": "post-popping-the-convex-hull-3bb01878fcaee287.mp3",
+    "seconds": 714.23,
+    "sha256": "3bb01878fcaee28728c55b68246c257df51278136b7519accdc7a1e283e51926",
+    "url": "https://github.com/j-stoerk/j-stoerk.github.io/releases/download/blog-narration/post-popping-the-convex-hull-3bb01878fcaee287.mp3",
+    "voice": "af_heart"
+  },
   "post-race-to-on.html": {
     "bytes": 6684970,
     "engine": "Kokoro-82M v1.0",
